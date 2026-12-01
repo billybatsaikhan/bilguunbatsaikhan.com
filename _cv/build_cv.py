@@ -92,8 +92,6 @@ EXPERIENCE = [
                  "Coordinated PMs, scientists, and engineers to build a hands-off-the-wheel causal impact estimation "
                  "system. Led the design and mentored scientists and engineers on MLOps best practices via design doc "
                  "reviews. Worked on a scalable automated evaluation of impact estimates across marketplaces.",
-                 "Secured the headcount budget of 2 applied scientists and 2 software engineers by focusing on how "
-                 "many additional promotions we’d be able to onboard with a faster onboarding system.",
                  # added
                  "Impact: Found and fixed a bias in how the pipeline built treatment and control groups (a SUTVA "
                  "violation), which moved multiple programs from no significant effect to a significant one. Built "

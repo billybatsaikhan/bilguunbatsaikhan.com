@@ -35,7 +35,6 @@ page-layout: article
 </ul>
 <p class="cv-project"><strong>Potential Sales Impact estimation:</strong> Architected and led development of a causal inference system leveraging Double Machine Learning to automate estimation of promotional impact.</p><ul class="cv-dash">
 <li>Coordinated PMs, scientists, and engineers to build a hands-off-the-wheel causal impact estimation system. Led the design and mentored scientists and engineers on MLOps best practices via design doc reviews. Worked on a scalable automated evaluation of impact estimates across marketplaces.</li>
-<li>Secured the headcount budget of 2 applied scientists and 2 software engineers by focusing on how many additional promotions we’d be able to onboard with a faster onboarding system.</li>
 <li>Impact: Found and fixed a bias in how the pipeline built treatment and control groups (a SUTVA violation), which moved multiple programs from no significant effect to a significant one. Built the new feature store, raising vendor coverage by ~20pp in NA and ~16pp in JP, and onboarded 2 Subscribe &amp; Save programs, now live in the US and JP.</li>
 </ul>
 <p class="cv-project"><strong>Ultra-Fast Delivery:</strong> Led science for the launch of a new under-2-hour delivery service for everyday essentials in Tokyo, covering selection, product matching and demand forecasting.</p><ul class="cv-dash">
