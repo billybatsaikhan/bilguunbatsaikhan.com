@@ -1,16 +1,16 @@
 #set document(title: "Billy Batsaikhan CV", author: "Bilguun Batsaikhan")
-#set page(paper: "us-letter", margin: (x: 0.45in, y: 0.4in))
+#set page(paper: "us-letter", margin: (x: 0.6in, y: 0.55in))
 #set text(font: "TeX Gyre Termes", size: 11pt)
-#set par(leading: 0.42em, justify: false, spacing: 0.45em)
+#set par(leading: 0.52em, justify: false, spacing: 0.55em)
 #show link: set text(fill: rgb("#1155cc"))
 #show link: underline
-#set list(indent: 0.25in, body-indent: 0.25in, spacing: 0.42em, marker: [-])
-#let section(name) = { v(0.9em); text(weight: "bold", underline(upper(name))); v(0.45em) }
+#set list(indent: 0.1in, body-indent: 0.12in, spacing: 0.55em, marker: [-])
+#let section(name) = { v(1.1em); text(weight: "bold", underline(upper(name))); v(0.55em) }
 #let entry(org, place, role, dates) = {
   block(spacing: 0.4em, [#text(weight: "bold", org) #place])
   block(above: 0.4em, below: 0.4em, grid(columns: (1fr, auto), emph(role), emph(dates)))
 }
-#let project(name, overview) = block(above: 0.45em, below: 0.4em, [#text(weight: "bold", name + ":") #overview])
+#let project(name, overview) = block(above: 0.95em, below: 0.5em, [#text(weight: "bold", name + ":") #overview])
 
 #text(size: 14pt, weight: "bold")[Billy Batsaikhan (Applied Scientist \@Amazon JP)] \
 *Email*: #link("mailto:bilguunbatsaikhan88@gmail.com")[bilguunbatsaikhan88\@gmail.com] *Writing*: #link("https://www.bilguunbatsaikhan.com")[https://www.bilguunbatsaikhan.com]
@@ -62,15 +62,15 @@
 - Led the R&D to explore possible improvements to the project. Validated the benefits of a product recommendation algorithm (paper by NTT Research). Implemented the research paper’s product recommendation algorithm in Python. Designed and deployed an end-to-end pipeline on AWS.
 - Impact: The algorithm became one of the predictive solutions offered by Dentsu Digital to e-commerce clients.
 #section[Papers]
-#block(above: 0.7em, below: 0.4em)[*“From Bounds to Probabilities: Distributional Sensitivity Analysis for Omitted Variable Bias in Causal Machine Learning” (AMLC 2026, Decision Science Workshop) - Co-author:*]
+#block(above: 0.95em, below: 0.45em)[*“From Bounds to Probabilities: Distributional Sensitivity Analysis for Omitted Variable Bias in Causal Machine Learning” (AMLC 2026, Decision Science Workshop) - Co-author:*]
 #block(above: 0.4em)[Extended our 2025 work on probabilistic omitted variable bias into a paper accepted as a workshop poster. The method turns the worst-case bias bound for Double ML into one score per program, the share of simulated missing covariates that keep the estimate positive, so a scientist reads 6 scores instead of 612 rows. Authored the Python package, drafted the proof extending the result to nonlinear confounding, and ran \~3,000 simulation configurations and validations on vendor programs.]
-#block(above: 0.7em, below: 0.4em)[*“Using Sensitivity Analysis to Probabilistically Analyze Omitted Variable Biases” (Amazon internal conference, 2025) - Co-author:*]
+#block(above: 0.95em, below: 0.45em)[*“Using Sensitivity Analysis to Probabilistically Analyze Omitted Variable Biases” (Amazon internal conference, 2025) - Co-author:*]
 #block(above: 0.4em)[Collaborated with scientists across marketplaces to implement an algorithm for characterizing potential omitted variables bias in estimating average treatment effects using OLS or Double/Debiased Machine Learning. Owned and developed a three-part estimation approach: assigning probabilistic distributions to parameters, exploring different regression strategies, and estimating OVB distribution through Monte Carlo sampling. Conducted extensive numerical experiments and collected results demonstrating the methodology’s effectiveness using 17 Average Treatment Effects from an Amazon setting, successfully quantifying bias risk for decision-makers.]
-#block(above: 0.7em, below: 0.4em)[*“Accelerated Double Machine Learning” (Amazon internal conference, 2025) - Co-author:*]
+#block(above: 0.95em, below: 0.45em)[*“Accelerated Double Machine Learning” (Amazon internal conference, 2025) - Co-author:*]
 #block(above: 0.4em)[Collaborated with scientists across marketplaces to design and implement a high-performance Python-based solution for Double/Debiased Machine Learning, achieving 50x speedup over existing production models and 2x faster processing than Microsoft’s EconML library. Developed GPU-accelerated implementation utilizing Ray for parallel computing, with novel optimization for multi-treatment scenarios. Built and executed comprehensive benchmarking across 76 diverse datasets (sellers, vendors, consumers), successfully reducing processing time to under one minute for mid-sized datasets. Results demonstrated significant performance gains in both single and multiple-treatment scenarios. Presented a tutorial on distributed and GPU-accelerated Double ML at AMLC 2025 with NVIDIA’s RAPIDS team.]
-#block(above: 0.7em, below: 0.4em)[*“Contextual Targeting for Defaulting: Defaulting Scheduled Delivery for Japan Marketplace” (Amazon internal conference, 2025) - Author:*]
+#block(above: 0.95em, below: 0.45em)[*“Contextual Targeting for Defaulting: Defaulting Scheduled Delivery for Japan Marketplace” (Amazon internal conference, 2025) - Author:*]
 #block(above: 0.4em)[Collaborated with our counterpart scientist in the US to build the first ML-driven Checkout defaulting system. Around 15% of JP Prime customers selected a ship option different from the one they are defaulted to. We introduced Contextual Targeting for Defaulting to improve the Checkout experience for Amazon customers by transforming the current rule-based defaulting logic to an ML-based policy better aligned with customers’ preferences. Experiment results confirmed the significant improvement of ML-based approaches over the legacy rule-based DO defaulting method.]
-#block(above: 0.7em, below: 0.4em)[*“Predicting Talent Breakout Rate using Twitter and TV data” (JSAI, 2021) - Author:*]
+#block(above: 0.95em, below: 0.45em)[*“Predicting Talent Breakout Rate using Twitter and TV data” (JSAI, 2021) - Author:*]
 #block(above: 0.4em)[Collaborated with Dentsu campaign managers to explore and compare different time series forecasting methodologies to predict rising talents based on Twitter and TV data. Analyzed and summarized the pros and cons of different methods. The paper can be found here: #link("https://doi.org/10.11517/pjsai.JSAI2020.0_1K3ES202")[https://doi.org/10.11517/pjsai.JSAI2020.0\_1K3ES202].]
 #section[Education]
 - Bachelor of Computer Science from American University, Blagoevgrad, Bulgaria

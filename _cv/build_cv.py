@@ -299,18 +299,18 @@ def t(text):
 # Mirrors the Google Docs original: Times 11pt, US Letter, narrow margins,
 # bold underlined section headings, dash bullets with a hanging indent.
 PREAMBLE = r'''#set document(title: "Billy Batsaikhan CV", author: "Bilguun Batsaikhan")
-#set page(paper: "us-letter", margin: (x: 0.45in, y: 0.4in))
+#set page(paper: "us-letter", margin: (x: 0.6in, y: 0.55in))
 #set text(font: "TeX Gyre Termes", size: 11pt)
-#set par(leading: 0.42em, justify: false, spacing: 0.45em)
+#set par(leading: 0.52em, justify: false, spacing: 0.55em)
 #show link: set text(fill: rgb("#1155cc"))
 #show link: underline
-#set list(indent: 0.25in, body-indent: 0.25in, spacing: 0.42em, marker: [-])
-#let section(name) = { v(0.9em); text(weight: "bold", underline(upper(name))); v(0.45em) }
+#set list(indent: 0.1in, body-indent: 0.12in, spacing: 0.55em, marker: [-])
+#let section(name) = { v(1.1em); text(weight: "bold", underline(upper(name))); v(0.55em) }
 #let entry(org, place, role, dates) = {
   block(spacing: 0.4em, [#text(weight: "bold", org) #place])
   block(above: 0.4em, below: 0.4em, grid(columns: (1fr, auto), emph(role), emph(dates)))
 }
-#let project(name, overview) = block(above: 0.45em, below: 0.4em, [#text(weight: "bold", name + ":") #overview])
+#let project(name, overview) = block(above: 0.95em, below: 0.5em, [#text(weight: "bold", name + ":") #overview])
 '''
 
 
@@ -333,7 +333,7 @@ def build_typst():
                 out += body
     out.append("#section[Papers]")
     for title, venue, credit, para, link in PAPERS:
-        out.append(f"#block(above: 0.7em, below: 0.4em)[*“{t(title)}” ({t(venue)}) - {t(credit)}:*]")
+        out.append(f"#block(above: 0.95em, below: 0.45em)[*“{t(title)}” ({t(venue)}) - {t(credit)}:*]")
         tail = f' #link("{link}")[{t(link)}].' if link else ""
         out.append(f"#block(above: 0.4em)[{t(para)}{tail}]")
     out.append("#section[Education]")
