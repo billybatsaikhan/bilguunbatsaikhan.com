@@ -1,14 +1,5 @@
 [
   {
-    "listing": "/causal-inference.html",
-    "items": [
-      "/posts/causal-inference-cheatsheet/index.html",
-      "/posts/causal-inference-assessing-overlap-in-covariate-distributions/index.html",
-      "/posts/gemini-deep-research-summary-of-the-state-of-ovb/index.html",
-      "/posts/recommendations-as-treatments/index.html"
-    ]
-  },
-  {
     "listing": "/index.html",
     "items": [
       "/posts/needfinding-and-sensemaking/index.html",
@@ -24,6 +15,15 @@
       "/posts/data-engineering/index.html",
       "/posts/takeaways-from-kaggle-jane-street-market-prediction-competition/index.html",
       "/posts/not-so-easy-poc/index.html"
+    ]
+  },
+  {
+    "listing": "/causal-inference.html",
+    "items": [
+      "/posts/causal-inference-cheatsheet/index.html",
+      "/posts/causal-inference-assessing-overlap-in-covariate-distributions/index.html",
+      "/posts/gemini-deep-research-summary-of-the-state-of-ovb/index.html",
+      "/posts/recommendations-as-treatments/index.html"
     ]
   }
 ]

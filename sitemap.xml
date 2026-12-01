@@ -1,67 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://bilguunbatsaikhan.com/causal-inference.html</loc>
-    <lastmod>2026-06-11T06:07:07.536Z</lastmod>
-  </url>
-  <url>
     <loc>https://bilguunbatsaikhan.com/index.html</loc>
-    <lastmod>2026-06-11T04:40:08.301Z</lastmod>
+    <lastmod>2026-12-01T04:54:02.585Z</lastmod>
   </url>
   <url>
-    <loc>https://bilguunbatsaikhan.com/posts/recommendations-as-treatments/index.html</loc>
-    <lastmod>2026-06-11T06:16:04.050Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bilguunbatsaikhan.com/posts/causal-inference-cheatsheet/index.html</loc>
-    <lastmod>2026-06-11T06:07:36.597Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bilguunbatsaikhan.com/posts/relationship-of-covariance-and-dot-product/index.html</loc>
-    <lastmod>2026-06-11T05:56:23.551Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bilguunbatsaikhan.com/posts/changes-to-my-workflow/index.html</loc>
-    <lastmod>2026-06-11T05:56:23.547Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bilguunbatsaikhan.com/posts/deep-dive-into-mlops/index.html</loc>
-    <lastmod>2026-06-11T05:56:23.548Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bilguunbatsaikhan.com/posts/needfinding-and-sensemaking/index.html</loc>
-    <lastmod>2026-11-07T10:11:27.489Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bilguunbatsaikhan.com/posts/gemini-deep-research-summary-of-the-state-of-ovb/index.html</loc>
-    <lastmod>2026-06-11T06:14:56.690Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bilguunbatsaikhan.com/posts/when-linear-regression-gets-massively-confused/index.html</loc>
-    <lastmod>2026-06-11T06:23:49.248Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bilguunbatsaikhan.com/posts/not-so-easy-poc/index.html</loc>
-    <lastmod>2026-06-11T05:56:23.550Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bilguunbatsaikhan.com/posts/data-engineering/index.html</loc>
-    <lastmod>2026-06-11T05:56:23.548Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bilguunbatsaikhan.com/posts/takeaways-from-kaggle-jane-street-market-prediction-competition/index.html</loc>
-    <lastmod>2026-06-11T05:56:23.551Z</lastmod>
+    <loc>https://bilguunbatsaikhan.com/causal-inference.html</loc>
+    <lastmod>2026-12-01T04:52:25.916Z</lastmod>
   </url>
   <url>
     <loc>https://bilguunbatsaikhan.com/posts/causal-inference-assessing-overlap-in-covariate-distributions/index.html</loc>
-    <lastmod>2026-06-11T06:07:36.598Z</lastmod>
+    <lastmod>2026-12-01T04:52:26.030Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bilguunbatsaikhan.com/posts/not-so-easy-poc/index.html</loc>
+    <lastmod>2026-12-01T04:52:26.030Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bilguunbatsaikhan.com/posts/deep-dive-into-mlops/index.html</loc>
+    <lastmod>2026-12-01T04:52:26.030Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bilguunbatsaikhan.com/posts/needfinding-and-sensemaking/index.html</loc>
+    <lastmod>2026-12-01T04:59:35.375Z</lastmod>
   </url>
   <url>
     <loc>https://bilguunbatsaikhan.com/posts/the-claude-architecture-from-xml-tags-to-100m-weight-updates/index.html</loc>
-    <lastmod>2026-06-11T06:24:39.721Z</lastmod>
+    <lastmod>2026-12-01T04:52:26.030Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bilguunbatsaikhan.com/posts/data-engineering/index.html</loc>
+    <lastmod>2026-12-01T04:52:26.030Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bilguunbatsaikhan.com/posts/when-linear-regression-gets-massively-confused/index.html</loc>
+    <lastmod>2026-12-01T04:52:26.030Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bilguunbatsaikhan.com/posts/relationship-of-covariance-and-dot-product/index.html</loc>
+    <lastmod>2026-12-01T04:52:26.030Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bilguunbatsaikhan.com/posts/causal-inference-cheatsheet/index.html</loc>
+    <lastmod>2026-12-01T04:52:26.030Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bilguunbatsaikhan.com/posts/takeaways-from-kaggle-jane-street-market-prediction-competition/index.html</loc>
+    <lastmod>2026-12-01T04:52:26.030Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bilguunbatsaikhan.com/posts/gemini-deep-research-summary-of-the-state-of-ovb/index.html</loc>
+    <lastmod>2026-12-01T04:52:26.030Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bilguunbatsaikhan.com/posts/recommendations-as-treatments/index.html</loc>
+    <lastmod>2026-12-01T04:52:26.030Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bilguunbatsaikhan.com/posts/changes-to-my-workflow/index.html</loc>
+    <lastmod>2026-12-01T04:52:26.030Z</lastmod>
   </url>
   <url>
     <loc>https://bilguunbatsaikhan.com/about.html</loc>
-    <lastmod>2026-06-12T04:20:53.463Z</lastmod>
+    <lastmod>2026-12-01T04:52:25.916Z</lastmod>
   </url>
 </urlset>
