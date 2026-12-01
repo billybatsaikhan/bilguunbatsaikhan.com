@@ -5,6 +5,7 @@ project:
   # preserves it on the gh-pages branch (otherwise each publish wipes it).
   resources:
     - CNAME
+    - files/Bilguun_Batsaikhan_CV.pdf
 
 website:
   title: "Applied Data Science, ML & AI"
@@ -17,6 +18,8 @@ website:
         href: index.qmd
       - text: Causal Inference
         href: causal-inference.qmd
+      - text: CV
+        href: cv.qmd
       - text: About
         href: about.qmd
   # Default share image for LinkedIn/X/Slack link previews. Pages with their
