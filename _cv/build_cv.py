@@ -7,9 +7,10 @@ Edit the data below, then run from the repo root:
 It writes cv.qmd (the website page) and files/Bilguun_Batsaikhan_CV.pdf
 (via `quarto typst compile`). Commit both, then `quarto publish gh-pages`.
 
-Layout and voice follow Billy's own 2025 CV: each project opens with a bold
-name and one line on what he built and why, then the details, then "Impact:".
-Newest projects first, no dates on projects.
+The text is Billy's handwritten 2025 CV kept as is, with newer projects,
+papers and GenAI work added in the same prose and structure: a bold project
+name with a one-line overview, then dash bullets, with "Impact:" inside the
+last bullet.
 """
 
 import html
@@ -19,14 +20,12 @@ import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-NAME = "Billy Batsaikhan"
-HEADLINE = "Applied Scientist @Amazon JP"
+NAME = "Billy Batsaikhan (Applied Scientist @Amazon JP)"
 EMAIL = "bilguunbatsaikhan88@gmail.com"
 SITE = "https://www.bilguunbatsaikhan.com"
 PDF_NAME = "Bilguun_Batsaikhan_CV.pdf"
 
-# Each project: (name, one-line overview, [bullets]). A bullet starting with
-# "Impact:" gets the label in bold.
+# Each project: (name, overview, [bullets]).
 EXPERIENCE = [
     {
         "org": "Amazon Japan G.K.",
@@ -34,89 +33,130 @@ EXPERIENCE = [
         "role": "Applied Scientist, Japan Consumer Innovation",
         "dates": "January 2022 – Present",
         "projects": [
-            ("Deal demand forecasting",
-             "Owning demand forecasting for deal events (e.g. Prime Day) in Japan’s fashion category, which "
-             "buyers use to commit inventory months ahead.",
+            # ---- added in 2026 ----
+            ("Deal Demand Forecasting (Current)",
+             "Owning demand forecasting for deal events (e.g. Prime Day) in JP fashion, where buyers commit "
+             "inventory months before each event.",
              [
-                 "Showed the central forecast under-predicted the largest events by 35–65% one to ten weeks out, "
-                 "and traced idle stock to manual commit buys that use no forecast at all.",
-                 "Built a LightGBM + foundation-model (TimesFM, Chronos) ensemble, tuned by an autonomous agent "
-                 "loop against a sealed holdout under a fixed compute budget.",
-                 "Impact: demand forecasting became the lead modelling focus of a high-priority org goal; gave buyers "
-                 "my forecasts beside the existing ones for ~730K products ahead of a major sale event.",
+                 "Graded the existing central and promotion forecasts on 12 months of deal events at the lead times "
+                 "when buyers place orders, and showed the central forecast under-predicted the largest events by "
+                 "35–65% one to ten weeks out. Traced idle stock back to manual commit buys that use the vendor’s "
+                 "suggested amount and no forecast.",
+                 "Built a blend of LightGBM, time-series foundation models (TimesFM, Chronos) and the central "
+                 "forecast, and an autonomous research loop on Claude Code that tests one forecasting change per run "
+                 "on SageMaker against a sealed holdout under a fixed compute budget.",
+                 "Impact: Demand forecasting became the first modelling focus of a high-priority org goal for deal "
+                 "events. Gave buyers my forecasts side by side with the existing forecasts for ~730K products ahead "
+                 "of a major sale event.",
              ]),
-            ("Causal deal recommendations served through AI agents",
-             "Researched and built a causal model (causal forests, EconML) estimating the incremental sales of a "
-             "deal for each product segment, so category managers fund deals that grow sales rather than deals "
-             "that would have sold anyway.",
+            ("Causal Deal Recommendations",
+             "Researched and built a causal model that estimates the incremental sales of a deal per product "
+             "segment, so category managers fund deals that grow sales rather than deals that would have sold "
+             "anyway.",
              [
-                 "Showed the incumbent model was effectively a sales ranking (0.997 rank correlation with sales, "
-                 "against 0.22 for the new model) and corrected for how managers pick deals.",
-                 "Designed a deal portfolio optimiser (causal lift + integer programming under budget and margin), "
-                 "capturing ~11% more sales than popularity ranking offline.",
-                 "Impact: shipped to category managers’ AI assistants through an internal MCP server for ~590K "
-                 "products; presented it to business teams in Japanese.",
+                 "Showed the existing model was effectively a sales ranking (rank correlation of 0.997 with sales), "
+                 "so funding went to products that sell well even without a deal. Built the new ranker on EconML’s "
+                 "causal forests to correct for how managers pick deals, bringing the rank correlation with sales "
+                 "down to 0.22.",
+                 "Designed a deal portfolio optimiser that combines incremental-lift scores with integer linear "
+                 "programming under budget, slot and margin constraints, capturing ~11% more sales than "
+                 "popularity-based selection offline.",
+                 "Impact: Shipped the ranker for ~590K products to category managers’ AI assistants through an "
+                 "internal MCP server, and presented it to business teams in Japanese.",
              ]),
-            ("GenAI promotion insights for vendors",
-             "Initiated and built an LLM agent (Strands, Claude Sonnet) that turns promotion data into insights "
-             "for vendors in Vendor Central, starting with which campaigns won them new customers.",
+            ("GenAI Promotion Insights",
+             "Initiated and built an LLM agent (Strands, Claude Sonnet) that turns promotion data into insights for "
+             "vendors in Vendor Central, starting with whether each campaign brought new customers.",
              [
-                 "Designed its evaluation (golden test set, LLM-as-judge rubrics, a no-code prompt testing app) and "
-                 "the fix plan that makes every insight match Vendor Central’s own numbers.",
-                 "Impact: the production pipeline runs on that plan, scaled from 18 pilot vendors to every assigned "
-                 "vendor, and is now owned by engineering.",
+                 "Designed the evaluation with a golden test set, rule-based checks and LLM-as-judge rubrics, and "
+                 "built a no-code app where PMs edit prompt sections and compare variants. Wrote the fix plan that "
+                 "makes every insight number match Vendor Central’s own numbers.",
+                 "Impact: The production pipeline is built on the plan and scaled from 18 pilot vendors to every "
+                 "assigned vendor; engineering now owns the production jobs.",
              ]),
-            ("Causal impact estimation for vendor promotion programs",
-             "Researched and built Double ML causal models estimating the 90-day incremental sales of Amazon "
-             "vendor programs (e.g. Subscribe & Save coupons and discounts), powering the recommendations vendors "
-             "in the US and Japan use to decide which promotions to invest in.",
+            ("GenAI & Agentic Workflows",
+             "Made AI coding agents part of how my team does science, and served science to AI agents.",
              [
-                 "Diagnosed and fixed a SUTVA violation in the production pipeline, turning several null program "
-                 "effects significant; built the new feature store (+20pp vendor coverage in NA, +16pp in Japan).",
-                 "Coordinated PMs, scientists and engineers across the US and Japan; secured headcount for 2 "
-                 "applied scientists and 2 software engineers by sizing how many more programs faster onboarding "
-                 "unlocks.",
-                 "Impact: launched 2 Subscribe & Save programs in the US and Japan, the first with recommendations "
-                 "at the discount level.",
+                 "Created a shared skills package that works across Claude Code, Kiro and Cline, where colleagues "
+                 "now make most of the contributions; the org featured it in its all-hands. Gave a talk on Claude "
+                 "Code for data science to the core science team and wrote about my workflow on my blog.",
+                 "Served models to AI assistants as MCP tools (deal rankings, vendor metric attribution validated "
+                 "against production for 7 vendors), and built an MCP elicitation template that collects user "
+                 "feedback inside the chat, proposed as a standard for the org’s MCP servers.",
              ]),
-            ("Ultra-fast delivery demand forecasting & selection",
-             "Led science for the launch of an under-2-hour delivery service in Tokyo, owning the selection, "
-             "catalogue matching and demand forecasting that decide what each new fulfilment centre stocks.",
-             [
-                 "Designed Japan’s first zip-code-level demand forecast by redistributing regional forecasts, plus "
-                 "an XGBoost quantile model for new items with no sales history (52% SMAPE).",
-                 "Built offline-to-online product matching (JAN codes, pack-size checks, price guardrail) at 72% "
-                 "accuracy, and automated selection with storage, hazmat and profitability rules.",
-                 "Impact: launched in January 2025; caught over-forecasting in pilot zip codes and shipped a demand "
-                 "recalibration.",
-             ]),
-            ("Search regionalisation & fast-delivery discovery",
-             "Designed Japan’s locality signal for search ranking to steer customers towards inventory fulfilled "
-             "close to them, under a company-wide initiative to cut cost-to-serve.",
-             [
-                 "Defined Japan-specific distance tiers from shipping data and fulfilment-centre locations; owned "
-                 "experiment design, model training and integration to production across 2 A/B tests.",
-                 "Showed only 31.5% of orders shipped from the closest fulfilment centre and that fast is not close "
-                 "in Japan, which fed fulfilment-system changes.",
-                 "Impact: the locality-aware ranker now serves all JP customers ($44M annualised search sales); my "
-                 "definition of fast delivery triggered widgets in AU, MX & EU5 ($36.7M in sales over 28 days).",
-             ]),
-            ("Smart Defaulting",
-             "Led the design and end-to-end deployment of Japan’s first ML checkout delivery-defaulting system "
-             "with a US scientist, replacing hundreds of static rules.",
-             [
-                 "Built an XGBoost model with real-time inference on SageMaker, CI/CD, feature-drift monitoring and "
-                 "a retraining policy; set the launch threshold by simulation within capacity limits.",
-                 "Impact: $28.5M operational profit, 193 ms faster checkout and 32K fewer customer contacts in the "
-                 "A/B test; defined a 3-year vision for global ML checkout defaulting.",
-             ]),
-            ("Science leadership",
+            ("Science Standards & Hiring",
              "Raised the science and engineering bar across Japan Consumer Innovation.",
              [
-                 "Co-authored the org-wide launch criteria (owned the design doc & review criterion) and taught JP "
-                 "retail’s first experimentation workshop.",
-                 "Created the team’s shared AI coding-agent skills, now mostly built by colleagues and featured at "
-                 "the org all-hands; wrote an ML system design interview kit and mentored new scientists.",
+                 "Authored the design doc and review criterion of the org-wide Launch Criteria (1 of 10 authors), and "
+                 "taught Weblab experiment design at JP retail’s first experimentation workshop (~30 attendees "
+                 "from 2 orgs).",
+                 "Wrote an ML system design interview kit with a rubric and model answers, joined ~11 interview "
+                 "loops in 2025, and onboarded and mentored new scientists and engineers.",
+             ]),
+            # ---- from the 2025 CV, as written (tense updated now that it is past) ----
+            ("Potential Sales Impact estimation",
+             "Architected and led development of a causal inference system leveraging Double Machine Learning to "
+             "automate estimation of promotional impact.",
+             [
+                 "Coordinated PMs, scientists, and engineers to build a hands-off-the-wheel causal impact estimation "
+                 "system. Led the design and mentored scientists and engineers on MLOps best practices via design doc "
+                 "reviews. Worked on a scalable automated evaluation of impact estimates across marketplaces.",
+                 "Secured the headcount budget of 2 applied scientists and 2 software engineers by focusing on how "
+                 "many additional promotions we’d be able to onboard with a faster onboarding system.",
+                 # added
+                 "Impact: Found and fixed a bias in how the pipeline built treatment and control groups (a SUTVA "
+                 "violation), which moved multiple programs from no significant effect to a significant one. Built "
+                 "the new feature store, raising vendor coverage by ~20pp in NA and ~16pp in JP, and onboarded 2 "
+                 "Subscribe & Save programs, now live in the US and JP.",
+             ]),
+            # ---- added: 2024–2025 project missing from the 2025 CV ----
+            ("Ultra-Fast Delivery",
+             "Led science for the launch of a new under-2-hour delivery service for everyday essentials in Tokyo, "
+             "covering selection, product matching and demand forecasting.",
+             [
+                 "Built JP’s first zip-code-level demand forecast by redistributing regional forecasts with "
+                 "historical shipment patterns, and an XGBoost quantile model on offline retail data for the 11% of "
+                 "products with no online sales history (52% SMAPE on holdout).",
+                 "Matched offline retail data to Amazon products with JAN codes, pack-size checks and a price "
+                 "guardrail (72% accuracy at 44% coverage), automated the selection pipeline with storage, hazmat "
+                 "and profitability rules, and designed a GenAI pack-size extraction flow with a principal "
+                 "scientist.",
+                 "Impact: The service launched in January 2025. Caught over-forecasting in the pilot zip codes and "
+                 "shipped a demand recalibration.",
+             ]),
+            # ---- from the 2025 CV, as written ----
+            ("Smart Defaulting",
+             "Led the design and end-to-end deployment of Amazon’s first ML-based checkout delivery defaulting "
+             "system, replacing legacy rule-based logic.",
+             [
+                 "Coordinated scientists and engineers across marketplaces to move the business rule-based default "
+                 "delivery method setting approach into ML-model-based defaulting. Used XGBoost + real-time "
+                 "inference hosted on SageMaker; implemented CI/CD, feature drift monitoring, and retraining "
+                 "strategy. Continuously served as a bridge among scientists, engineers, and PMs to improve "
+                 "communication between stakeholders.",
+                 "Impact: Led to -0.15% reduction in total time to checkout, 41% improvement in opt-out rate "
+                 "compared to the previous opt-out rate. As a side effect, increased revenue by $28MM and profits by "
+                 "$9.2MM. All results were statistically significant. Post-successful launch, defined a 3-year "
+                 "vision for global ML checkout defaulting and handed off the project to a junior scientist; worked "
+                 "with stakeholders to secure the headcount budget.",
+             ]),
+            ("Regionalization",
+             "Improved JP fulfillment efficiency by integrating geospatial features into the search ranker.",
+             [
+                 "Collaborated with scientists and engineers across marketplaces to implement a “locality/distance” "
+                 "signal in the Search ranking algorithm. Worked with topology and network experts to design what "
+                 "should be considered as close/far in JP. Owned stakeholder management, experiment design, model "
+                 "training, and integration to production.",
+                 "Impact: Our ranker is the current production algorithm serving all JP customers. We have observed "
+                 "statistically significant increase in shipped units from closeby FCs (finance estimated the "
+                 "reduction in ship distance to reduce ship costs by $4MM/year). Collaborated with EU marketplace "
+                 "scientists to help them build their version of the model based on JP marketplace learnings. Handed "
+                 "off the project to a new member and mentored them for over a year which led them to come up with "
+                 "additional experiments in a different domain.",
+                 # added
+                 "Defined “fast” delivery for JP as 1-day or better, which became the trigger of fast-delivery "
+                 "widgets on product pages, later expanded to AU, MX and EU5 ($36.7MM rolled-up sales over 28 "
+                 "days).",
              ]),
         ],
     },
@@ -127,62 +167,79 @@ EXPERIENCE = [
         "dates": "April 2019 – December 2021",
         "projects": [
             ("Monalisa",
-             "A solution for predicting the click-through rate (CTR) of ad campaigns.",
+             "Monalisa is a solution for predicting the Click-Through-Rate (CTR) of ad campaigns.",
              [
-                 "Built a scalable CTR prediction system (LightGBM + TF Hub embeddings) and a self-serve model "
-                 "evaluation tool, now adopted org-wide.",
+                 "Built scalable CTR prediction system using LightGBM + TF Hub embeddings; implemented self-serve "
+                 "model evaluation tool, now adopted org-wide.",
              ]),
             ("Trend Search",
-             "Identified breakout talent 3–6 months ahead of traditional scouting using hybrid social media & TV "
+             "Identified breakout talents 3–6 months ahead of traditional scouting using hybrid social media & TV "
              "signal detection.",
              [
-                 "Managed business managers and iteratively built the detection model and a simple UI; doubled "
-                 "early finds and signed long-term promotional contracts.",
+                 "Managed business managers and iteratively built the trend detection algorithm and a simple UI. As "
+                 "a result, we have identified 2x early talents and signed long-term promotional activity contracts.",
              ]),
-            ("X-STACK",
-             "A digital advertising solution predicting customer lifetime value (LTV).",
+            ("X-STACK project",
+             "X-STACK is a digital advertising solution focused on predicting Customer Lifetime Value (LTV).",
              [
-                 "Led the R&D: validated and built a product recommendation algorithm from an NTT Research paper, "
-                 "with an end-to-end pipeline on AWS.",
-                 "Impact: became one of Dentsu Digital’s predictive solutions for e-commerce clients.",
+                 "Led the R&D to explore possible improvements to the project. Validated the benefits of a product "
+                 "recommendation algorithm (paper by NTT Research). Implemented the research paper’s product "
+                 "recommendation algorithm in Python. Designed and deployed an end-to-end pipeline on AWS.",
+                 "Impact: The algorithm became one of the predictive solutions offered by Dentsu Digital to "
+                 "e-commerce clients.",
              ]),
         ],
     },
 ]
 
-# (title, venue, credit, one line or None, link or None)
+# (title, venue, credit, paragraph, link or None)
 PAPERS = [
+    # added
     ("From Bounds to Probabilities: Distributional Sensitivity Analysis for Omitted Variable Bias in Causal "
      "Machine Learning", "AMLC 2026, Decision Science Workshop", "Co-author",
-     "Turns worst-case omitted-variable-bias bounds for Double ML into the probability an effect keeps its sign; "
-     "authored the package and the nonlinear proof.", None),
-    ("Accelerated Double Machine Learning", "AMLC 2025", "Co-author",
-     "GPU + Ray Double ML, 50x faster than production models and 2x faster than EconML; presented the AMLC 2025 "
-     "tutorial with NVIDIA’s RAPIDS team.", None),
+     "Extended our 2025 work on probabilistic omitted variable bias into a paper accepted as a workshop poster. The "
+     "method turns the worst-case bias bound for Double ML into one score per program, the share of simulated "
+     "missing covariates that keep the estimate positive, so a scientist reads 6 scores instead of 612 rows. "
+     "Authored the Python package, drafted the proof extending the result to nonlinear confounding, and ran ~3,000 "
+     "simulation configurations and validations on vendor programs.", None),
+    # from the 2025 CV, as written
+    ("Using Sensitivity Analysis to Probabilistically Analyze Omitted Variable Biases",
+     "Amazon internal conference, 2025", "Co-author",
+     "Collaborated with scientists across marketplaces to implement an algorithm for characterizing potential "
+     "omitted variables bias in estimating average treatment effects using OLS or Double/Debiased Machine Learning. "
+     "Owned and developed a three-part estimation approach: assigning probabilistic distributions to parameters, "
+     "exploring different regression strategies, and estimating OVB distribution through Monte Carlo sampling. "
+     "Conducted extensive numerical experiments and collected results demonstrating the methodology’s "
+     "effectiveness using 17 Average Treatment Effects from an Amazon setting, successfully quantifying bias risk "
+     "for decision-makers.", None),
+    ("Accelerated Double Machine Learning", "Amazon internal conference, 2025", "Co-author",
+     "Collaborated with scientists across marketplaces to design and implement a high-performance Python-based "
+     "solution for Double/Debiased Machine Learning, achieving 50x speedup over existing production models and 2x "
+     "faster processing than Microsoft’s EconML library. Developed GPU-accelerated implementation utilizing Ray for "
+     "parallel computing, with novel optimization for multi-treatment scenarios. Built and executed comprehensive "
+     "benchmarking across 76 diverse datasets (sellers, vendors, consumers), successfully reducing processing time "
+     "to under one minute for mid-sized datasets. Results demonstrated significant performance gains in both single "
+     "and multiple-treatment scenarios. Presented a tutorial on distributed and GPU-accelerated Double ML at AMLC "
+     "2025 with NVIDIA’s RAPIDS team.", None),
     ("Contextual Targeting for Defaulting: Defaulting Scheduled Delivery for Japan Marketplace",
-     "Amazon internal conference, 2025", "Author", None, None),
-    ("Predicting Talent Breakout Rate using Twitter and TV data", "JSAI, 2021", "Author", None,
+     "Amazon internal conference, 2025", "Author",
+     "Collaborated with our counterpart scientist in the US to build the first ML-driven Checkout defaulting "
+     "system. Around 15% of JP Prime customers selected a ship option different from the one they are defaulted "
+     "to. We introduced Contextual Targeting for Defaulting to improve the Checkout experience for Amazon "
+     "customers by transforming the current rule-based defaulting logic to an ML-based policy better aligned with "
+     "customers’ preferences. Experiment results confirmed the significant improvement of ML-based approaches over "
+     "the legacy rule-based DO defaulting method.", None),
+    ("Predicting Talent Breakout Rate using Twitter and TV data", "JSAI, 2021", "Author",
+     "Collaborated with Dentsu campaign managers to explore and compare different time series forecasting "
+     "methodologies to predict rising talents based on Twitter and TV data. Analyzed and summarized the pros and "
+     "cons of different methods. The paper can be found here:",
      "https://doi.org/10.11517/pjsai.JSAI2020.0_1K3ES202"),
 ]
 
 EDUCATION = [
-    "Bachelor of Computer Science, American University in Bulgaria, Blagoevgrad, Bulgaria",
-    "Santa Monica College, California, United States (transferred to American University in Bulgaria)",
+    "Bachelor of Computer Science from American University, Blagoevgrad, Bulgaria",
+    "Santa Monica College, California, United States (transferred to American University)",
 ]
-
-SKILLS = [
-    "Python, Spark-based large-scale data analysis, causal inference (DoubleML, EconML, causal forests), "
-    "forecasting (LightGBM, XGBoost, TimesFM, Chronos), deep learning libraries.",
-    "LLM agents and evaluation: Claude Code, MCP servers, Strands Agents, LLM-as-judge and golden test sets; "
-    "AWS (SageMaker, EMR, Step Functions) and GCP.",
-    "Languages: Mongolian (native), English (fluent), Japanese (JLPT N2; presents technical work in Japanese).",
-]
-
-
-def split_impact(text):
-    if text.startswith("Impact:"):
-        return "Impact:", text[len("Impact:"):].lstrip()
-    return None, text
 
 
 # ---------------------------------------------------------------- HTML page
@@ -208,38 +265,28 @@ def build_qmd():
         "",
         "```{=html}",
         '<div class="cv">',
-        f'<div class="cv-head"><div><div class="cv-name">{h(NAME)} <span class="cv-muted">({h(HEADLINE)})</span>'
-        f'</div><div class="cv-contact">Email: <a href="mailto:{EMAIL}">{EMAIL}</a></div></div>'
+        f'<div class="cv-head"><div><div class="cv-name">{h(NAME)}</div>'
+        f'<div class="cv-contact"><strong>Email</strong>: <a href="mailto:{EMAIL}">{EMAIL}</a></div></div>'
         f'<a class="btn btn-outline-primary btn-sm cv-download" href="files/{PDF_NAME}" download>'
         f'<i class="bi bi-file-earmark-pdf"></i> Download PDF</a></div>',
         '<h2 class="cv-section">Professional experience</h2>',
     ]
     for job in EXPERIENCE:
         out.append(
-            f'<div class="cv-entry"><div class="cv-row"><span class="cv-org">{h(job["org"])}</span>'
-            f'<span class="cv-place">{h(job["place"])}</span></div>'
+            f'<div class="cv-entry"><div><span class="cv-org">{h(job["org"])}</span> {h(job["place"])}</div>'
             f'<div class="cv-row"><span class="cv-role">{h(job["role"])}</span>'
-            f'<span class="cv-dates">{h(job["dates"])}</span></div></div>')
-        out.append('<div class="cv-projects">')
+            f'<span class="cv-role">{h(job["dates"])}</span></div></div>')
         for name, overview, bullets in job["projects"]:
-            out.append(f'<p class="cv-project"><strong>{h(name)}:</strong> {h(overview)}</p><ul>')
-            for b in bullets:
-                label, rest = split_impact(b)
-                out.append(f"<li><strong>{label}</strong> {h(rest)}</li>" if label else f"<li>{h(rest)}</li>")
+            out.append(f'<p class="cv-project"><strong>{h(name)}:</strong> {h(overview)}</p><ul class="cv-dash">')
+            out += [f"<li>{h(b)}</li>" for b in bullets]
             out.append("</ul>")
-        out.append("</div>")
-    out.append('<h2 class="cv-section">Papers</h2><ul class="cv-papers">')
-    for title, venue, credit, note, link in PAPERS:
-        t = f'<a href="{link}">“{h(title)}”</a>' if link else f"“{h(title)}”"
-        line = f'<li><span class="cv-paper-title">{t} ({h(venue)}) - {h(credit)}</span>'
-        if note:
-            line += f'<div class="cv-paper-note">{h(note)}</div>'
-        out.append(line + "</li>")
-    out.append("</ul>")
-    out.append('<h2 class="cv-section">Education</h2><ul>')
+    out.append('<h2 class="cv-section">Papers</h2>')
+    for title, venue, credit, para, link in PAPERS:
+        out.append(f'<p class="cv-paper-title"><strong>“{h(title)}” ({h(venue)}) - {h(credit)}:</strong></p>')
+        tail = f' <a href="{link}">{h(link)}</a>.' if link else ""
+        out.append(f'<p class="cv-paper-note">{h(para)}{tail}</p>')
+    out.append('<h2 class="cv-section">Education</h2><ul class="cv-dash">')
     out += [f"<li>{h(e)}</li>" for e in EDUCATION]
-    out.append('</ul><h2 class="cv-section">Skills</h2><ul>')
-    out += [f"<li>{h(s)}</li>" for s in SKILLS]
     out += ["</ul>", "</div>", "```", ""]
     (ROOT / "cv.qmd").write_text("\n".join(out))
 
@@ -249,53 +296,48 @@ def t(text):
     return re.sub(r'([\\#$*_@<>\[\]`~])', r"\\\1", text)
 
 
+# Mirrors the Google Docs original: Times 11pt, US Letter, narrow margins,
+# bold underlined section headings, dash bullets with a hanging indent.
 PREAMBLE = r'''#set document(title: "Billy Batsaikhan CV", author: "Bilguun Batsaikhan")
-#set page(paper: "us-letter", margin: (x: 0.75in, y: 0.6in))
-#set text(font: "TeX Gyre Termes", size: 10.5pt)
-#set par(leading: 0.5em, justify: false, spacing: 0.55em)
+#set page(paper: "us-letter", margin: (x: 0.45in, y: 0.4in))
+#set text(font: "TeX Gyre Termes", size: 11pt)
+#set par(leading: 0.42em, justify: false, spacing: 0.45em)
 #show link: set text(fill: rgb("#1155cc"))
-#set list(indent: 0.3em, body-indent: 0.45em, spacing: 0.5em, marker: [•])
-#let section(name) = { v(0.75em); text(weight: "bold", underline(upper(name))); v(0.35em) }
+#show link: underline
+#set list(indent: 0.25in, body-indent: 0.25in, spacing: 0.42em, marker: [-])
+#let section(name) = { v(0.9em); text(weight: "bold", underline(upper(name))); v(0.45em) }
 #let entry(org, place, role, dates) = {
   block(spacing: 0.4em, [#text(weight: "bold", org) #place])
-  block(spacing: 0.4em, grid(columns: (1fr, auto), emph(role), emph(dates)))
+  block(above: 0.4em, below: 0.4em, grid(columns: (1fr, auto), emph(role), emph(dates)))
 }
-#let project(name, overview) = block(above: 0.95em, below: 0.45em, [#text(weight: "bold", name + ":") #overview])
+#let project(name, overview) = block(above: 0.45em, below: 0.4em, [#text(weight: "bold", name + ":") #overview])
 '''
 
 
 def build_typst():
     out = [
         PREAMBLE,
-        f'#text(size: 16pt, weight: "bold")[{t(NAME)} ({t(HEADLINE)})] \\',
+        f'#text(size: 14pt, weight: "bold")[{t(NAME)}] \\',
         f'*Email*: #link("mailto:{EMAIL}")[{t(EMAIL)}] *Writing*: #link("{SITE}")[{t(SITE)}]',
         "#section[Professional experience]",
     ]
     for i, job in enumerate(EXPERIENCE):
         if i:
-            out.append("#v(0.5em)")
+            out.append("#v(0.9em)")
         head = f'#entry[{t(job["org"])}][{t(job["place"])}][{t(job["role"])}][{t(job["dates"])}]'
         for k, (name, overview, bullets) in enumerate(job["projects"]):
-            body = [f"#project[{t(name)}][{t(overview)}]", "#pad(left: 1.1em)["]
-            for b in bullets:
-                label, rest = split_impact(b)
-                body.append(f"- *{label}* {t(rest)}" if label else f"- {t(rest)}")
-            body.append("]")
+            body = [f"#project[{t(name)}][{t(overview)}]"] + [f"- {t(b)}" for b in bullets]
             if k == 0:  # keep the company line with its first project
                 out += ["#block(breakable: false)[", head] + body + ["]"]
             else:
-                out += ["#block(breakable: false, above: 1.0em)["] + body + ["]"]
+                out += body
     out.append("#section[Papers]")
-    for title, venue, credit, note, link in PAPERS:
-        ttl = f"“{t(title)}”"
-        ttl = f'#link("{link}")[{ttl}]' if link else ttl
-        out.append(f"#block(above: 0.55em, below: 0.3em)[*{ttl} ({t(venue)}) - {t(credit)}:*]")
-        if note:
-            out.append(f"#block(above: 0.3em)[{t(note)}]")
+    for title, venue, credit, para, link in PAPERS:
+        out.append(f"#block(above: 0.7em, below: 0.4em)[*“{t(title)}” ({t(venue)}) - {t(credit)}:*]")
+        tail = f' #link("{link}")[{t(link)}].' if link else ""
+        out.append(f"#block(above: 0.4em)[{t(para)}{tail}]")
     out.append("#section[Education]")
     out += [f"- {t(e)}" for e in EDUCATION]
-    out.append("#section[Skills]")
-    out += [f"- {t(s)}" for s in SKILLS]
     typ = ROOT / "_cv" / "cv.typ"
     typ.write_text("\n".join(out) + "\n")
     (ROOT / "files").mkdir(exist_ok=True)

@@ -12,74 +12,75 @@ page-layout: article
 
 ```{=html}
 <div class="cv">
-<div class="cv-head"><div><div class="cv-name">Billy Batsaikhan <span class="cv-muted">(Applied Scientist @Amazon JP)</span></div><div class="cv-contact">Email: <a href="mailto:bilguunbatsaikhan88@gmail.com">bilguunbatsaikhan88@gmail.com</a></div></div><a class="btn btn-outline-primary btn-sm cv-download" href="files/Bilguun_Batsaikhan_CV.pdf" download><i class="bi bi-file-earmark-pdf"></i> Download PDF</a></div>
+<div class="cv-head"><div><div class="cv-name">Billy Batsaikhan (Applied Scientist @Amazon JP)</div><div class="cv-contact"><strong>Email</strong>: <a href="mailto:bilguunbatsaikhan88@gmail.com">bilguunbatsaikhan88@gmail.com</a></div></div><a class="btn btn-outline-primary btn-sm cv-download" href="files/Bilguun_Batsaikhan_CV.pdf" download><i class="bi bi-file-earmark-pdf"></i> Download PDF</a></div>
 <h2 class="cv-section">Professional experience</h2>
-<div class="cv-entry"><div class="cv-row"><span class="cv-org">Amazon Japan G.K.</span><span class="cv-place">Tokyo, Japan</span></div><div class="cv-row"><span class="cv-role">Applied Scientist, Japan Consumer Innovation</span><span class="cv-dates">January 2022 – Present</span></div></div>
-<div class="cv-projects">
-<p class="cv-project"><strong>Deal demand forecasting:</strong> Owning demand forecasting for deal events (e.g. Prime Day) in Japan’s fashion category, which buyers use to commit inventory months ahead.</p><ul>
-<li>Showed the central forecast under-predicted the largest events by 35–65% one to ten weeks out, and traced idle stock to manual commit buys that use no forecast at all.</li>
-<li>Built a LightGBM + foundation-model (TimesFM, Chronos) ensemble, tuned by an autonomous agent loop against a sealed holdout under a fixed compute budget.</li>
-<li><strong>Impact:</strong> demand forecasting became the lead modelling focus of a high-priority org goal; gave buyers my forecasts beside the existing ones for ~730K products ahead of a major sale event.</li>
+<div class="cv-entry"><div><span class="cv-org">Amazon Japan G.K.</span> Tokyo, Japan</div><div class="cv-row"><span class="cv-role">Applied Scientist, Japan Consumer Innovation</span><span class="cv-role">January 2022 – Present</span></div></div>
+<p class="cv-project"><strong>Deal Demand Forecasting (Current):</strong> Owning demand forecasting for deal events (e.g. Prime Day) in JP fashion, where buyers commit inventory months before each event.</p><ul class="cv-dash">
+<li>Graded the existing central and promotion forecasts on 12 months of deal events at the lead times when buyers place orders, and showed the central forecast under-predicted the largest events by 35–65% one to ten weeks out. Traced idle stock back to manual commit buys that use the vendor’s suggested amount and no forecast.</li>
+<li>Built a blend of LightGBM, time-series foundation models (TimesFM, Chronos) and the central forecast, and an autonomous research loop on Claude Code that tests one forecasting change per run on SageMaker against a sealed holdout under a fixed compute budget.</li>
+<li>Impact: Demand forecasting became the first modelling focus of a high-priority org goal for deal events. Gave buyers my forecasts side by side with the existing forecasts for ~730K products ahead of a major sale event.</li>
 </ul>
-<p class="cv-project"><strong>Causal deal recommendations served through AI agents:</strong> Researched and built a causal model (causal forests, EconML) estimating the incremental sales of a deal for each product segment, so category managers fund deals that grow sales rather than deals that would have sold anyway.</p><ul>
-<li>Showed the incumbent model was effectively a sales ranking (0.997 rank correlation with sales, against 0.22 for the new model) and corrected for how managers pick deals.</li>
-<li>Designed a deal portfolio optimiser (causal lift + integer programming under budget and margin), capturing ~11% more sales than popularity ranking offline.</li>
-<li><strong>Impact:</strong> shipped to category managers’ AI assistants through an internal MCP server for ~590K products; presented it to business teams in Japanese.</li>
+<p class="cv-project"><strong>Causal Deal Recommendations:</strong> Researched and built a causal model that estimates the incremental sales of a deal per product segment, so category managers fund deals that grow sales rather than deals that would have sold anyway.</p><ul class="cv-dash">
+<li>Showed the existing model was effectively a sales ranking (rank correlation of 0.997 with sales), so funding went to products that sell well even without a deal. Built the new ranker on EconML’s causal forests to correct for how managers pick deals, bringing the rank correlation with sales down to 0.22.</li>
+<li>Designed a deal portfolio optimiser that combines incremental-lift scores with integer linear programming under budget, slot and margin constraints, capturing ~11% more sales than popularity-based selection offline.</li>
+<li>Impact: Shipped the ranker for ~590K products to category managers’ AI assistants through an internal MCP server, and presented it to business teams in Japanese.</li>
 </ul>
-<p class="cv-project"><strong>GenAI promotion insights for vendors:</strong> Initiated and built an LLM agent (Strands, Claude Sonnet) that turns promotion data into insights for vendors in Vendor Central, starting with which campaigns won them new customers.</p><ul>
-<li>Designed its evaluation (golden test set, LLM-as-judge rubrics, a no-code prompt testing app) and the fix plan that makes every insight match Vendor Central’s own numbers.</li>
-<li><strong>Impact:</strong> the production pipeline runs on that plan, scaled from 18 pilot vendors to every assigned vendor, and is now owned by engineering.</li>
+<p class="cv-project"><strong>GenAI Promotion Insights:</strong> Initiated and built an LLM agent (Strands, Claude Sonnet) that turns promotion data into insights for vendors in Vendor Central, starting with whether each campaign brought new customers.</p><ul class="cv-dash">
+<li>Designed the evaluation with a golden test set, rule-based checks and LLM-as-judge rubrics, and built a no-code app where PMs edit prompt sections and compare variants. Wrote the fix plan that makes every insight number match Vendor Central’s own numbers.</li>
+<li>Impact: The production pipeline is built on the plan and scaled from 18 pilot vendors to every assigned vendor; engineering now owns the production jobs.</li>
 </ul>
-<p class="cv-project"><strong>Causal impact estimation for vendor promotion programs:</strong> Researched and built Double ML causal models estimating the 90-day incremental sales of Amazon vendor programs (e.g. Subscribe &amp; Save coupons and discounts), powering the recommendations vendors in the US and Japan use to decide which promotions to invest in.</p><ul>
-<li>Diagnosed and fixed a SUTVA violation in the production pipeline, turning several null program effects significant; built the new feature store (+20pp vendor coverage in NA, +16pp in Japan).</li>
-<li>Coordinated PMs, scientists and engineers across the US and Japan; secured headcount for 2 applied scientists and 2 software engineers by sizing how many more programs faster onboarding unlocks.</li>
-<li><strong>Impact:</strong> launched 2 Subscribe &amp; Save programs in the US and Japan, the first with recommendations at the discount level.</li>
+<p class="cv-project"><strong>GenAI &amp; Agentic Workflows:</strong> Made AI coding agents part of how my team does science, and served science to AI agents.</p><ul class="cv-dash">
+<li>Created a shared skills package that works across Claude Code, Kiro and Cline, where colleagues now make most of the contributions; the org featured it in its all-hands. Gave a talk on Claude Code for data science to the core science team and wrote about my workflow on my blog.</li>
+<li>Served models to AI assistants as MCP tools (deal rankings, vendor metric attribution validated against production for 7 vendors), and built an MCP elicitation template that collects user feedback inside the chat, proposed as a standard for the org’s MCP servers.</li>
 </ul>
-<p class="cv-project"><strong>Ultra-fast delivery demand forecasting &amp; selection:</strong> Led science for the launch of an under-2-hour delivery service in Tokyo, owning the selection, catalogue matching and demand forecasting that decide what each new fulfilment centre stocks.</p><ul>
-<li>Designed Japan’s first zip-code-level demand forecast by redistributing regional forecasts, plus an XGBoost quantile model for new items with no sales history (52% SMAPE).</li>
-<li>Built offline-to-online product matching (JAN codes, pack-size checks, price guardrail) at 72% accuracy, and automated selection with storage, hazmat and profitability rules.</li>
-<li><strong>Impact:</strong> launched in January 2025; caught over-forecasting in pilot zip codes and shipped a demand recalibration.</li>
+<p class="cv-project"><strong>Science Standards &amp; Hiring:</strong> Raised the science and engineering bar across Japan Consumer Innovation.</p><ul class="cv-dash">
+<li>Authored the design doc and review criterion of the org-wide Launch Criteria (1 of 10 authors), and taught Weblab experiment design at JP retail’s first experimentation workshop (~30 attendees from 2 orgs).</li>
+<li>Wrote an ML system design interview kit with a rubric and model answers, joined ~11 interview loops in 2025, and onboarded and mentored new scientists and engineers.</li>
 </ul>
-<p class="cv-project"><strong>Search regionalisation &amp; fast-delivery discovery:</strong> Designed Japan’s locality signal for search ranking to steer customers towards inventory fulfilled close to them, under a company-wide initiative to cut cost-to-serve.</p><ul>
-<li>Defined Japan-specific distance tiers from shipping data and fulfilment-centre locations; owned experiment design, model training and integration to production across 2 A/B tests.</li>
-<li>Showed only 31.5% of orders shipped from the closest fulfilment centre and that fast is not close in Japan, which fed fulfilment-system changes.</li>
-<li><strong>Impact:</strong> the locality-aware ranker now serves all JP customers ($44M annualised search sales); my definition of fast delivery triggered widgets in AU, MX &amp; EU5 ($36.7M in sales over 28 days).</li>
+<p class="cv-project"><strong>Potential Sales Impact estimation:</strong> Architected and led development of a causal inference system leveraging Double Machine Learning to automate estimation of promotional impact.</p><ul class="cv-dash">
+<li>Coordinated PMs, scientists, and engineers to build a hands-off-the-wheel causal impact estimation system. Led the design and mentored scientists and engineers on MLOps best practices via design doc reviews. Worked on a scalable automated evaluation of impact estimates across marketplaces.</li>
+<li>Secured the headcount budget of 2 applied scientists and 2 software engineers by focusing on how many additional promotions we’d be able to onboard with a faster onboarding system.</li>
+<li>Impact: Found and fixed a bias in how the pipeline built treatment and control groups (a SUTVA violation), which moved multiple programs from no significant effect to a significant one. Built the new feature store, raising vendor coverage by ~20pp in NA and ~16pp in JP, and onboarded 2 Subscribe &amp; Save programs, now live in the US and JP.</li>
 </ul>
-<p class="cv-project"><strong>Smart Defaulting:</strong> Led the design and end-to-end deployment of Japan’s first ML checkout delivery-defaulting system with a US scientist, replacing hundreds of static rules.</p><ul>
-<li>Built an XGBoost model with real-time inference on SageMaker, CI/CD, feature-drift monitoring and a retraining policy; set the launch threshold by simulation within capacity limits.</li>
-<li><strong>Impact:</strong> $28.5M operational profit, 193 ms faster checkout and 32K fewer customer contacts in the A/B test; defined a 3-year vision for global ML checkout defaulting.</li>
+<p class="cv-project"><strong>Ultra-Fast Delivery:</strong> Led science for the launch of a new under-2-hour delivery service for everyday essentials in Tokyo, covering selection, product matching and demand forecasting.</p><ul class="cv-dash">
+<li>Built JP’s first zip-code-level demand forecast by redistributing regional forecasts with historical shipment patterns, and an XGBoost quantile model on offline retail data for the 11% of products with no online sales history (52% SMAPE on holdout).</li>
+<li>Matched offline retail data to Amazon products with JAN codes, pack-size checks and a price guardrail (72% accuracy at 44% coverage), automated the selection pipeline with storage, hazmat and profitability rules, and designed a GenAI pack-size extraction flow with a principal scientist.</li>
+<li>Impact: The service launched in January 2025. Caught over-forecasting in the pilot zip codes and shipped a demand recalibration.</li>
 </ul>
-<p class="cv-project"><strong>Science leadership:</strong> Raised the science and engineering bar across Japan Consumer Innovation.</p><ul>
-<li>Co-authored the org-wide launch criteria (owned the design doc &amp; review criterion) and taught JP retail’s first experimentation workshop.</li>
-<li>Created the team’s shared AI coding-agent skills, now mostly built by colleagues and featured at the org all-hands; wrote an ML system design interview kit and mentored new scientists.</li>
+<p class="cv-project"><strong>Smart Defaulting:</strong> Led the design and end-to-end deployment of Amazon’s first ML-based checkout delivery defaulting system, replacing legacy rule-based logic.</p><ul class="cv-dash">
+<li>Coordinated scientists and engineers across marketplaces to move the business rule-based default delivery method setting approach into ML-model-based defaulting. Used XGBoost + real-time inference hosted on SageMaker; implemented CI/CD, feature drift monitoring, and retraining strategy. Continuously served as a bridge among scientists, engineers, and PMs to improve communication between stakeholders.</li>
+<li>Impact: Led to -0.15% reduction in total time to checkout, 41% improvement in opt-out rate compared to the previous opt-out rate. As a side effect, increased revenue by $28MM and profits by $9.2MM. All results were statistically significant. Post-successful launch, defined a 3-year vision for global ML checkout defaulting and handed off the project to a junior scientist; worked with stakeholders to secure the headcount budget.</li>
 </ul>
-</div>
-<div class="cv-entry"><div class="cv-row"><span class="cv-org">Dentsu Inc.</span><span class="cv-place">Tokyo, Japan</span></div><div class="cv-row"><span class="cv-role">Data Scientist, Data Technology Center</span><span class="cv-dates">April 2019 – December 2021</span></div></div>
-<div class="cv-projects">
-<p class="cv-project"><strong>Monalisa:</strong> A solution for predicting the click-through rate (CTR) of ad campaigns.</p><ul>
-<li>Built a scalable CTR prediction system (LightGBM + TF Hub embeddings) and a self-serve model evaluation tool, now adopted org-wide.</li>
+<p class="cv-project"><strong>Regionalization:</strong> Improved JP fulfillment efficiency by integrating geospatial features into the search ranker.</p><ul class="cv-dash">
+<li>Collaborated with scientists and engineers across marketplaces to implement a “locality/distance” signal in the Search ranking algorithm. Worked with topology and network experts to design what should be considered as close/far in JP. Owned stakeholder management, experiment design, model training, and integration to production.</li>
+<li>Impact: Our ranker is the current production algorithm serving all JP customers. We have observed statistically significant increase in shipped units from closeby FCs (finance estimated the reduction in ship distance to reduce ship costs by $4MM/year). Collaborated with EU marketplace scientists to help them build their version of the model based on JP marketplace learnings. Handed off the project to a new member and mentored them for over a year which led them to come up with additional experiments in a different domain.</li>
+<li>Defined “fast” delivery for JP as 1-day or better, which became the trigger of fast-delivery widgets on product pages, later expanded to AU, MX and EU5 ($36.7MM rolled-up sales over 28 days).</li>
 </ul>
-<p class="cv-project"><strong>Trend Search:</strong> Identified breakout talent 3–6 months ahead of traditional scouting using hybrid social media &amp; TV signal detection.</p><ul>
-<li>Managed business managers and iteratively built the detection model and a simple UI; doubled early finds and signed long-term promotional contracts.</li>
+<div class="cv-entry"><div><span class="cv-org">Dentsu Inc.</span> Tokyo, Japan</div><div class="cv-row"><span class="cv-role">Data Scientist, Data Technology Center</span><span class="cv-role">April 2019 – December 2021</span></div></div>
+<p class="cv-project"><strong>Monalisa:</strong> Monalisa is a solution for predicting the Click-Through-Rate (CTR) of ad campaigns.</p><ul class="cv-dash">
+<li>Built scalable CTR prediction system using LightGBM + TF Hub embeddings; implemented self-serve model evaluation tool, now adopted org-wide.</li>
 </ul>
-<p class="cv-project"><strong>X-STACK:</strong> A digital advertising solution predicting customer lifetime value (LTV).</p><ul>
-<li>Led the R&amp;D: validated and built a product recommendation algorithm from an NTT Research paper, with an end-to-end pipeline on AWS.</li>
-<li><strong>Impact:</strong> became one of Dentsu Digital’s predictive solutions for e-commerce clients.</li>
+<p class="cv-project"><strong>Trend Search:</strong> Identified breakout talents 3–6 months ahead of traditional scouting using hybrid social media &amp; TV signal detection.</p><ul class="cv-dash">
+<li>Managed business managers and iteratively built the trend detection algorithm and a simple UI. As a result, we have identified 2x early talents and signed long-term promotional activity contracts.</li>
 </ul>
-</div>
-<h2 class="cv-section">Papers</h2><ul class="cv-papers">
-<li><span class="cv-paper-title">“From Bounds to Probabilities: Distributional Sensitivity Analysis for Omitted Variable Bias in Causal Machine Learning” (AMLC 2026, Decision Science Workshop) - Co-author</span><div class="cv-paper-note">Turns worst-case omitted-variable-bias bounds for Double ML into the probability an effect keeps its sign; authored the package and the nonlinear proof.</div></li>
-<li><span class="cv-paper-title">“Accelerated Double Machine Learning” (AMLC 2025) - Co-author</span><div class="cv-paper-note">GPU + Ray Double ML, 50x faster than production models and 2x faster than EconML; presented the AMLC 2025 tutorial with NVIDIA’s RAPIDS team.</div></li>
-<li><span class="cv-paper-title">“Contextual Targeting for Defaulting: Defaulting Scheduled Delivery for Japan Marketplace” (Amazon internal conference, 2025) - Author</span></li>
-<li><span class="cv-paper-title"><a href="https://doi.org/10.11517/pjsai.JSAI2020.0_1K3ES202">“Predicting Talent Breakout Rate using Twitter and TV data”</a> (JSAI, 2021) - Author</span></li>
+<p class="cv-project"><strong>X-STACK project:</strong> X-STACK is a digital advertising solution focused on predicting Customer Lifetime Value (LTV).</p><ul class="cv-dash">
+<li>Led the R&amp;D to explore possible improvements to the project. Validated the benefits of a product recommendation algorithm (paper by NTT Research). Implemented the research paper’s product recommendation algorithm in Python. Designed and deployed an end-to-end pipeline on AWS.</li>
+<li>Impact: The algorithm became one of the predictive solutions offered by Dentsu Digital to e-commerce clients.</li>
 </ul>
-<h2 class="cv-section">Education</h2><ul>
-<li>Bachelor of Computer Science, American University in Bulgaria, Blagoevgrad, Bulgaria</li>
-<li>Santa Monica College, California, United States (transferred to American University in Bulgaria)</li>
-</ul><h2 class="cv-section">Skills</h2><ul>
-<li>Python, Spark-based large-scale data analysis, causal inference (DoubleML, EconML, causal forests), forecasting (LightGBM, XGBoost, TimesFM, Chronos), deep learning libraries.</li>
-<li>LLM agents and evaluation: Claude Code, MCP servers, Strands Agents, LLM-as-judge and golden test sets; AWS (SageMaker, EMR, Step Functions) and GCP.</li>
-<li>Languages: Mongolian (native), English (fluent), Japanese (JLPT N2; presents technical work in Japanese).</li>
+<h2 class="cv-section">Papers</h2>
+<p class="cv-paper-title"><strong>“From Bounds to Probabilities: Distributional Sensitivity Analysis for Omitted Variable Bias in Causal Machine Learning” (AMLC 2026, Decision Science Workshop) - Co-author:</strong></p>
+<p class="cv-paper-note">Extended our 2025 work on probabilistic omitted variable bias into a paper accepted as a workshop poster. The method turns the worst-case bias bound for Double ML into one score per program, the share of simulated missing covariates that keep the estimate positive, so a scientist reads 6 scores instead of 612 rows. Authored the Python package, drafted the proof extending the result to nonlinear confounding, and ran ~3,000 simulation configurations and validations on vendor programs.</p>
+<p class="cv-paper-title"><strong>“Using Sensitivity Analysis to Probabilistically Analyze Omitted Variable Biases” (Amazon internal conference, 2025) - Co-author:</strong></p>
+<p class="cv-paper-note">Collaborated with scientists across marketplaces to implement an algorithm for characterizing potential omitted variables bias in estimating average treatment effects using OLS or Double/Debiased Machine Learning. Owned and developed a three-part estimation approach: assigning probabilistic distributions to parameters, exploring different regression strategies, and estimating OVB distribution through Monte Carlo sampling. Conducted extensive numerical experiments and collected results demonstrating the methodology’s effectiveness using 17 Average Treatment Effects from an Amazon setting, successfully quantifying bias risk for decision-makers.</p>
+<p class="cv-paper-title"><strong>“Accelerated Double Machine Learning” (Amazon internal conference, 2025) - Co-author:</strong></p>
+<p class="cv-paper-note">Collaborated with scientists across marketplaces to design and implement a high-performance Python-based solution for Double/Debiased Machine Learning, achieving 50x speedup over existing production models and 2x faster processing than Microsoft’s EconML library. Developed GPU-accelerated implementation utilizing Ray for parallel computing, with novel optimization for multi-treatment scenarios. Built and executed comprehensive benchmarking across 76 diverse datasets (sellers, vendors, consumers), successfully reducing processing time to under one minute for mid-sized datasets. Results demonstrated significant performance gains in both single and multiple-treatment scenarios. Presented a tutorial on distributed and GPU-accelerated Double ML at AMLC 2025 with NVIDIA’s RAPIDS team.</p>
+<p class="cv-paper-title"><strong>“Contextual Targeting for Defaulting: Defaulting Scheduled Delivery for Japan Marketplace” (Amazon internal conference, 2025) - Author:</strong></p>
+<p class="cv-paper-note">Collaborated with our counterpart scientist in the US to build the first ML-driven Checkout defaulting system. Around 15% of JP Prime customers selected a ship option different from the one they are defaulted to. We introduced Contextual Targeting for Defaulting to improve the Checkout experience for Amazon customers by transforming the current rule-based defaulting logic to an ML-based policy better aligned with customers’ preferences. Experiment results confirmed the significant improvement of ML-based approaches over the legacy rule-based DO defaulting method.</p>
+<p class="cv-paper-title"><strong>“Predicting Talent Breakout Rate using Twitter and TV data” (JSAI, 2021) - Author:</strong></p>
+<p class="cv-paper-note">Collaborated with Dentsu campaign managers to explore and compare different time series forecasting methodologies to predict rising talents based on Twitter and TV data. Analyzed and summarized the pros and cons of different methods. The paper can be found here: <a href="https://doi.org/10.11517/pjsai.JSAI2020.0_1K3ES202">https://doi.org/10.11517/pjsai.JSAI2020.0_1K3ES202</a>.</p>
+<h2 class="cv-section">Education</h2><ul class="cv-dash">
+<li>Bachelor of Computer Science from American University, Blagoevgrad, Bulgaria</li>
+<li>Santa Monica College, California, United States (transferred to American University)</li>
 </ul>
 </div>
 ```
