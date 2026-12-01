@@ -25,7 +25,7 @@ website:
   # Default share image for LinkedIn/X/Slack link previews. Pages with their
   # own image (or an `image:` key in front matter) override it. Use PNG/JPG:
   # LinkedIn does not render SVG previews.
-  image: /images/social-card.png
+  image: /images/social-card-v2.png
   image-alt: "Applied Data Science, ML & AI, by Bilguun (Billy) Batsaikhan"
   open-graph:
     locale: en_US

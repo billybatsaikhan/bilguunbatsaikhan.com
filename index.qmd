@@ -11,6 +11,6 @@ listing:
   feed: true
 page-layout: full
 title-block-banner: false
-image: /images/social-card.png
+image: /images/social-card-v2.png
 image-alt: "Applied Data Science, ML & AI, by Bilguun (Billy) Batsaikhan"
 ---
