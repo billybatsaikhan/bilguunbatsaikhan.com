@@ -1,6 +1,6 @@
 ---
-title: "Applied Data Science & ML"
-subtitle: "Hi, my name is Billy. This is where I try to archive topics related to Applied Data Science & ML."
+title: "Applied Data Science, ML & AI"
+subtitle: "Hi, my name is Billy. This is where I try to archive topics related to Applied Data Science, ML & AI."
 listing:
   contents: posts
   sort: "date desc"
@@ -12,5 +12,5 @@ listing:
 page-layout: full
 title-block-banner: false
 image: /images/social-card.png
-image-alt: "Applied Data Science & ML, by Bilguun (Billy) Batsaikhan"
+image-alt: "Applied Data Science, ML & AI, by Bilguun (Billy) Batsaikhan"
 ---
