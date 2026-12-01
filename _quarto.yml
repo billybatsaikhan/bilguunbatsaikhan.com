@@ -19,7 +19,15 @@ website:
         href: causal-inference.qmd
       - text: About
         href: about.qmd
-  open-graph: true
+  # Default share image for LinkedIn/X/Slack link previews. Pages with their
+  # own image (or an `image:` key in front matter) override it. Use PNG/JPG:
+  # LinkedIn does not render SVG previews.
+  image: /images/social-card.png
+  image-alt: "Applied Data Science & ML, by Bilguun (Billy) Batsaikhan"
+  open-graph:
+    locale: en_US
+  twitter-card:
+    card-style: summary_large_image
 
 format:
   html:

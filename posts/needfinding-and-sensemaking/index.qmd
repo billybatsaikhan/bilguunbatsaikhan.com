@@ -3,6 +3,12 @@ title: "Building the Right Thing Is Hard"
 date: "2026-06-30"
 description: "Needfinding means watching how people work instead of asking what they want. Notes on the idea, and why shipping the fix is the hard part."
 categories: ["Know-how"]
+# Share-preview image only (LinkedIn can't render the SVG); the listing
+# thumbnail still uses the crisp SVG from the post body.
+open-graph:
+  image: /images/2026/06/needfinding-diagram.png
+twitter-card:
+  image: /images/2026/06/needfinding-diagram.png
 ---
 
 I'm working more closely with business teams this year, and the mistake I keep making is building a fix for the symptom someone described in a meeting rather than for the problem underneath that symptom. So I searched for a better method, and needfinding, from a 1999 paper by Dev Patnaik and Robert Becker, gave me words for what "solve the real problem" actually asks of me.
