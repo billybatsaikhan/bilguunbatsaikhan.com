@@ -175,10 +175,12 @@ def build_qmd():
     ]
     for job in EXPERIENCE:
         out.append(entry_html(job["org"], job["place"], job["role"], job["dates"]))
+        out.append('<div class="cv-projects">')
         for title, bullets in job["projects"]:
             out.append(f'<h3 class="cv-project">{h(title)}</h3><ul>')
             out += [f"<li>{h(b)}</li>" for b in bullets]
             out.append("</ul>")
+        out.append("</div>")
     out.append('<h2 class="cv-section">Papers</h2><ul class="cv-papers">')
     for title, venue, credit, note, link in PAPERS:
         t = f'<a href="{link}">“{h(title)}”</a>' if link else f"“{h(title)}”"
@@ -210,7 +212,7 @@ def build_typst():
         'fill: rgb("#1a1a1a"))',
         "#set par(leading: 0.5em, justify: false)",
         '#show link: set text(fill: rgb("#2a6496"))',
-        "#set list(indent: 0.6em, body-indent: 0.5em, spacing: 0.45em, marker: [–])",
+        "#set list(indent: 0.6em, body-indent: 0.5em, spacing: 0.45em, marker: text(fill: rgb(\"#1a1a1a\"))[•])",
         "#let section(name) = { v(0.9em); text(size: 10.5pt, weight: \"bold\", tracking: 0.06em, "
         "fill: rgb(\"#2a6496\"), upper(name)); v(-0.55em); line(length: 100%, stroke: 0.5pt + rgb(\"#2a6496\")); "
         "v(0.25em) }",
@@ -228,10 +230,18 @@ def build_typst():
     for i, job in enumerate(EXPERIENCE):
         if i:
             out.append("#v(0.6em)")
-        out.append(f'#entry[{t(job["org"])}][{t(job["place"])}][{t(job["role"])}][{t(job["dates"])}]')
-        for title, bullets in job["projects"]:
-            out.append(f"#project[{t(title)}]")
-            out += [f"- {t(b)}" for b in bullets]
+        for k, (title, bullets) in enumerate(job["projects"]):
+            body = [f"#project[{t(title)}]"] + [f"- {t(b)}" for b in bullets]
+            if k == 0:
+                out.append("#block(breakable: false)[")
+                out.append(f'#entry[{t(job["org"])}][{t(job["place"])}][{t(job["role"])}][{t(job["dates"])}]')
+                out.append("#pad(left: 1.1em)[")
+                out += body
+                out += ["]", "]"]
+            else:
+                out.append("#pad(left: 1.1em)[")
+                out += body
+                out.append("]")
     out.append("#section[Papers]")
     for title, venue, credit, note, link in PAPERS:
         ttl = f"*“{t(title)}”*"

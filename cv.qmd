@@ -15,6 +15,7 @@ page-layout: article
 <div class="cv-head"><div class="cv-contact">Tokyo, Japan · <a href="mailto:bilguunbatsaikhan88@gmail.com">bilguunbatsaikhan88@gmail.com</a></div><a class="btn btn-outline-primary btn-sm cv-download" href="files/Bilguun_Batsaikhan_CV.pdf" download><i class="bi bi-file-earmark-pdf"></i> Download PDF</a></div>
 <h2 class="cv-section">Professional experience</h2>
 <div class="cv-entry"><div class="cv-row"><span class="cv-org">Amazon Japan G.K.</span><span class="cv-place">Tokyo, Japan</span></div><div class="cv-row"><span class="cv-role">Applied Scientist, Japan Consumer Innovation</span><span class="cv-dates">January 2022 – Present</span></div></div>
+<div class="cv-projects">
 <h3 class="cv-project">Deal demand forecasting for fashion retail</h3><ul>
 <li>Researching and building demand forecasting models for deal events (e.g. Prime Day) in Japan’s fashion category, which buyers use to commit inventory months ahead.</li>
 <li>Showed the central forecast under-predicted the largest events by 35–65% one to ten weeks out; forecasting became the lead focus of a high-priority org goal.</li>
@@ -47,7 +48,9 @@ page-layout: article
 <li>Researched and built, with a US counterpart scientist, Japan’s first ML model predicting each customer’s preferred delivery option at checkout, replacing hundreds of static rules.</li>
 <li>Delivered $28.5M in operational profit, 193 ms faster checkout and 32K fewer contacts in the A/B test.</li>
 </ul>
+</div>
 <div class="cv-entry"><div class="cv-row"><span class="cv-org">Dentsu Inc.</span><span class="cv-place">Tokyo, Japan</span></div><div class="cv-row"><span class="cv-role">Data Scientist, Data Technology Center</span><span class="cv-dates">April 2019 – December 2021</span></div></div>
+<div class="cv-projects">
 <h3 class="cv-project">Monalisa</h3><ul>
 <li>Researched and built a scalable model predicting the click-through rate of ad campaigns (LightGBM + TF Hub embeddings), with a self-serve evaluation tool adopted org-wide.</li>
 </ul>
@@ -57,6 +60,7 @@ page-layout: article
 <h3 class="cv-project">X-STACK</h3><ul>
 <li>Led R&amp;D for a customer lifetime value solution; validated and built a product recommendation algorithm from an NTT Research paper on AWS, now offered by Dentsu Digital to e-commerce clients.</li>
 </ul>
+</div>
 <h2 class="cv-section">Papers</h2><ul class="cv-papers">
 <li><span class="cv-paper-title">“From Bounds to Probabilities: Distributional Sensitivity Analysis for Omitted Variable Bias in Causal Machine Learning”</span> <span class="cv-muted">(AMLC 2026, Decision Science Workshop) · Co-author</span><div class="cv-paper-note">Turns worst-case omitted-variable-bias bounds for Double ML into the probability an effect keeps its sign; authored the package and the nonlinear proof.</div></li>
 <li><span class="cv-paper-title">“Accelerated Double Machine Learning”</span> <span class="cv-muted">(Amazon internal conference, 2025) · Co-author</span><div class="cv-paper-note">GPU + Ray Double ML, 50x faster than production models and 2x faster than EconML; presented the AMLC 2025 tutorial with NVIDIA.</div></li>
