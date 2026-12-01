@@ -84,15 +84,6 @@ EXPERIENCE = [
                  "against production for 7 vendors), and built an MCP elicitation template that collects user "
                  "feedback inside the chat, proposed as a standard for the org’s MCP servers.",
              ]),
-            ("Science Standards & Hiring",
-             "Raised the science and engineering bar across Japan Consumer Innovation.",
-             [
-                 "Authored the design doc and review criterion of the org-wide Launch Criteria (1 of 10 authors), and "
-                 "taught Weblab experiment design at JP retail’s first experimentation workshop (~30 attendees "
-                 "from 2 orgs).",
-                 "Wrote an ML system design interview kit with a rubric and model answers, joined ~11 interview "
-                 "loops in 2025, and onboarded and mentored new scientists and engineers.",
-             ]),
             # ---- from the 2025 CV, as written (tense updated now that it is past) ----
             ("Potential Sales Impact estimation",
              "Architected and led development of a causal inference system leveraging Double Machine Learning to "

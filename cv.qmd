@@ -33,10 +33,6 @@ page-layout: article
 <li>Created a shared skills package that works across Claude Code, Kiro and Cline, where colleagues now make most of the contributions; the org featured it in its all-hands. Gave a talk on Claude Code for data science to the core science team and wrote about my workflow on my blog.</li>
 <li>Served models to AI assistants as MCP tools (deal rankings, vendor metric attribution validated against production for 7 vendors), and built an MCP elicitation template that collects user feedback inside the chat, proposed as a standard for the org’s MCP servers.</li>
 </ul>
-<p class="cv-project"><strong>Science Standards &amp; Hiring:</strong> Raised the science and engineering bar across Japan Consumer Innovation.</p><ul class="cv-dash">
-<li>Authored the design doc and review criterion of the org-wide Launch Criteria (1 of 10 authors), and taught Weblab experiment design at JP retail’s first experimentation workshop (~30 attendees from 2 orgs).</li>
-<li>Wrote an ML system design interview kit with a rubric and model answers, joined ~11 interview loops in 2025, and onboarded and mentored new scientists and engineers.</li>
-</ul>
 <p class="cv-project"><strong>Potential Sales Impact estimation:</strong> Architected and led development of a causal inference system leveraging Double Machine Learning to automate estimation of promotional impact.</p><ul class="cv-dash">
 <li>Coordinated PMs, scientists, and engineers to build a hands-off-the-wheel causal impact estimation system. Led the design and mentored scientists and engineers on MLOps best practices via design doc reviews. Worked on a scalable automated evaluation of impact estimates across marketplaces.</li>
 <li>Secured the headcount budget of 2 applied scientists and 2 software engineers by focusing on how many additional promotions we’d be able to onboard with a faster onboarding system.</li>

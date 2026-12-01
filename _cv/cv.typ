@@ -32,9 +32,6 @@
 #project[GenAI & Agentic Workflows][Made AI coding agents part of how my team does science, and served science to AI agents.]
 - Created a shared skills package that works across Claude Code, Kiro and Cline, where colleagues now make most of the contributions; the org featured it in its all-hands. Gave a talk on Claude Code for data science to the core science team and wrote about my workflow on my blog.
 - Served models to AI assistants as MCP tools (deal rankings, vendor metric attribution validated against production for 7 vendors), and built an MCP elicitation template that collects user feedback inside the chat, proposed as a standard for the org’s MCP servers.
-#project[Science Standards & Hiring][Raised the science and engineering bar across Japan Consumer Innovation.]
-- Authored the design doc and review criterion of the org-wide Launch Criteria (1 of 10 authors), and taught Weblab experiment design at JP retail’s first experimentation workshop (\~30 attendees from 2 orgs).
-- Wrote an ML system design interview kit with a rubric and model answers, joined \~11 interview loops in 2025, and onboarded and mentored new scientists and engineers.
 #project[Potential Sales Impact estimation][Architected and led development of a causal inference system leveraging Double Machine Learning to automate estimation of promotional impact.]
 - Coordinated PMs, scientists, and engineers to build a hands-off-the-wheel causal impact estimation system. Led the design and mentored scientists and engineers on MLOps best practices via design doc reviews. Worked on a scalable automated evaluation of impact estimates across marketplaces.
 - Secured the headcount budget of 2 applied scientists and 2 software engineers by focusing on how many additional promotions we’d be able to onboard with a faster onboarding system.
