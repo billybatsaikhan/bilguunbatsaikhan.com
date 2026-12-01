@@ -196,7 +196,7 @@ EXPERIENCE = [
 PAPERS = [
     # added
     ("From Bounds to Probabilities: Distributional Sensitivity Analysis for Omitted Variable Bias in Causal "
-     "Machine Learning", "AMLC 2026, Decision Science Workshop", "Co-author",
+     "Machine Learning", "AMLC 2026, Decision Science Workshop", "Author",
      "Extended our 2025 work on probabilistic omitted variable bias into a paper accepted as a workshop poster. The "
      "method turns the worst-case bias bound for Double ML into one score per program, the share of simulated "
      "missing covariates that keep the estimate positive, so a scientist reads 6 scores instead of 612 rows. "
