@@ -45,12 +45,14 @@ pre.sourceCode {
   .cv-role { font-style: italic; }
   .cv-place, .cv-dates, .cv-muted { color: #6c757d; }
   .cv-projects { margin-left: 1.5rem; }
-  .cv-project { font-size: 1rem; font-weight: 700; margin: 1.1rem 0 .3rem; }
+  .cv-name { font-size: 1.25rem; font-weight: 700; }
+  .cv-project { margin: 1.1rem 0 .35rem; }
   ul { padding-left: 1.3rem; margin-bottom: .4rem; list-style: disc; }
   li { margin-bottom: .25rem; padding-left: .2rem; }
   li::marker { color: #1a1a1a; font-size: 1.05em; }
   @media (max-width: 576px) { .cv-projects { margin-left: .75rem; } }
   .cv-papers li { margin-bottom: .6rem; }
   .cv-paper-title { font-weight: 600; }
+  .cv-papers .cv-paper-note { margin-top: .15rem; }
   .cv-paper-note { color: #444; }
 }
