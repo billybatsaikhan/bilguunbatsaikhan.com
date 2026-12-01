@@ -100,18 +100,21 @@ EXPERIENCE = [
              ]),
             # ---- added: 2024–2025 project missing from the 2025 CV ----
             ("Ultra-Fast Delivery",
-             "Led science for the launch of a new under-2-hour delivery service for everyday essentials in Tokyo, "
-             "covering selection, product matching and demand forecasting.",
+             "Led science for the launch of a new under-2-hour delivery service for everyday essentials in Tokyo. "
+             "Researched and built the selection algorithm that decides which products the new fulfilment centres "
+             "stock, the core output that every dependent system and team (supply chain, last-mile delivery, "
+             "category and fulfilment) built on.",
              [
-                 "Built JP’s first zip-code-level demand forecast by redistributing regional forecasts with "
-                 "historical shipment patterns, and an XGBoost quantile model on offline retail data for the 11% of "
-                 "products with no online sales history (52% SMAPE on holdout).",
-                 "Matched offline retail data to Amazon products with JAN codes, pack-size checks and a price "
-                 "guardrail (72% accuracy at 44% coverage), automated the selection pipeline with storage, hazmat "
-                 "and profitability rules, and designed a GenAI pack-size extraction flow with a principal "
-                 "scientist.",
-                 "Impact: The service launched in January 2025. Caught over-forecasting in the pilot zip codes and "
-                 "shipped a demand recalibration.",
+                 "Built the selection algorithm end to end, from candidate products to the final selection table, "
+                 "with storage and hazmat rules and a ranking by demand velocity and projected profitability. "
+                 "Analysed 500K+ offline products and 360K+ SKUs for pack-size optimisation, supported by a GenAI "
+                 "pack-size extraction flow designed with a principal scientist.",
+                 "To feed the selection, matched offline retail data to Amazon products with JAN codes, pack-size "
+                 "checks and a price guardrail (72% accuracy at 44% coverage), and built JP’s first zip-code-level "
+                 "demand forecast by redistributing regional forecasts, with an XGBoost quantile model for the 11% "
+                 "of products with no online sales history (52% SMAPE on holdout).",
+                 "Impact: The service launched in January 2025 on this selection. Caught over-forecasting in the "
+                 "pilot zip codes and shipped a demand recalibration.",
              ]),
             # ---- from the 2025 CV, as written ----
             ("Smart Defaulting",
