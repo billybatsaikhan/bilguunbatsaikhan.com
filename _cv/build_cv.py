@@ -75,7 +75,7 @@ EXPERIENCE = [
                  "assigned vendor; engineering now owns the production jobs.",
              ]),
             ("GenAI & Agentic Workflows",
-             "Made AI coding agents part of how my team does science, and served science to AI agents.",
+             "Made AI coding agents part of my team’s science and served models to AI agents.",
              [
                  "Created a shared skills package that works across Claude Code, Kiro and Cline, where colleagues "
                  "now make most of the contributions; the org featured it in its all-hands. Gave a talk on Claude "
@@ -96,7 +96,7 @@ EXPERIENCE = [
                  "Impact: Found and fixed a bias in how the pipeline built treatment and control groups (a SUTVA "
                  "violation), which moved multiple programs from no significant effect to a significant one. Built "
                  "the new feature store, raising vendor coverage by ~20pp in NA and ~16pp in JP, and onboarded 2 "
-                 "Subscribe & Save programs, now live in the US and JP.",
+                 "Subscribe & Save programs, now live in the US & JP.",
              ]),
             # ---- added: 2024–2025 project missing from the 2025 CV ----
             ("Ultra-Fast Delivery",
@@ -107,12 +107,12 @@ EXPERIENCE = [
              [
                  "Built the selection algorithm end to end, from candidate products to the final selection table, "
                  "with storage and hazmat rules and a ranking by demand velocity and projected profitability. "
-                 "Analysed 500K+ offline products and 360K+ SKUs for pack-size optimisation, supported by a GenAI "
-                 "pack-size extraction flow designed with a principal scientist.",
+                 "Analysed 500K+ offline products and 360K+ SKUs for pack-size optimisation with a GenAI "
+                 "extraction flow co-designed with our principal scientist.",
                  "To feed the selection, matched offline retail data to Amazon products with JAN codes, pack-size "
                  "checks and a price guardrail (72% accuracy at 44% coverage), and built JP’s first zip-code-level "
                  "demand forecast by redistributing regional forecasts, with an XGBoost quantile model for the 11% "
-                 "of products with no online sales history (52% SMAPE on holdout).",
+                 "of products with no sales history (52% SMAPE).",
                  "Impact: The service launched in January 2025 on this selection. Caught over-forecasting in the "
                  "pilot zip codes and shipped a demand recalibration.",
              ]),
@@ -192,8 +192,8 @@ PAPERS = [
      "Extended our 2025 work on probabilistic omitted variable bias into a paper accepted as a workshop poster. The "
      "method turns the worst-case bias bound for Double ML into one score per program, the share of simulated "
      "missing covariates that keep the estimate positive, so a scientist reads 6 scores instead of 612 rows. "
-     "Authored the Python package, drafted the proof extending the result to nonlinear confounding, and ran ~3,000 "
-     "simulation configurations and validations on vendor programs.", None),
+     "Authored the Python package, drafted the proof for nonlinear confounding, and ran ~3,000 "
+     "simulations plus validations on vendor programs.", None),
     # from the 2025 CV, as written
     ("Using Sensitivity Analysis to Probabilistically Analyze Omitted Variable Biases",
      "Amazon internal conference, 2025", "Co-author",
@@ -212,7 +212,7 @@ PAPERS = [
      "benchmarking across 76 diverse datasets (sellers, vendors, consumers), successfully reducing processing time "
      "to under one minute for mid-sized datasets. Results demonstrated significant performance gains in both single "
      "and multiple-treatment scenarios. Presented a tutorial on distributed and GPU-accelerated Double ML at AMLC "
-     "2025 with NVIDIA’s RAPIDS team.", None),
+     "2025 with NVIDIA RAPIDS.", None),
     ("Contextual Targeting for Defaulting: Defaulting Scheduled Delivery for Japan Marketplace",
      "Amazon internal conference, 2025", "Author",
      "Collaborated with our counterpart scientist in the US to build the first ML-driven Checkout defaulting "
@@ -293,16 +293,16 @@ def t(text):
 PREAMBLE = r'''#set document(title: "Billy Batsaikhan CV", author: "Bilguun Batsaikhan")
 #set page(paper: "us-letter", margin: (x: 0.6in, y: 0.55in))
 #set text(font: "TeX Gyre Termes", size: 11pt)
-#set par(leading: 0.52em, justify: false, spacing: 0.55em)
+#set par(leading: 0.56em, justify: false, spacing: 0.55em)
 #show link: set text(fill: rgb("#1155cc"))
 #show link: underline
-#set list(indent: 0.1in, body-indent: 0.12in, spacing: 0.55em, marker: [-])
-#let section(name) = { v(1.1em); text(weight: "bold", underline(upper(name))); v(0.55em) }
+#set list(indent: 0.12in, body-indent: 0.12in, spacing: 0.62em, marker: text(fill: black)[•])
+#let section(name) = { v(1.3em); text(weight: "bold", underline(upper(name))); v(0.6em) }
 #let entry(org, place, role, dates) = {
   block(spacing: 0.4em, [#text(weight: "bold", org) #place])
-  block(above: 0.4em, below: 0.4em, grid(columns: (1fr, auto), emph(role), emph(dates)))
+  block(above: 0.45em, below: 0.3em, grid(columns: (1fr, auto), emph(role), emph(dates)))
 }
-#let project(name, overview) = block(above: 0.95em, below: 0.5em, [#text(weight: "bold", name + ":") #overview])
+#let project(name, overview) = block(above: 1.1em, below: 0.55em, [#text(weight: "bold", name + ":") #overview])
 '''
 
 
@@ -315,21 +315,22 @@ def build_typst():
     ]
     for i, job in enumerate(EXPERIENCE):
         if i:
-            out.append("#v(0.9em)")
+            out.append("#v(1.2em)")
         head = f'#entry[{t(job["org"])}][{t(job["place"])}][{t(job["role"])}][{t(job["dates"])}]'
         for k, (name, overview, bullets) in enumerate(job["projects"]):
             body = [f"#project[{t(name)}][{t(overview)}]"] + [f"- {t(b)}" for b in bullets]
             if k == 0:  # keep the company line with its first project
                 out += ["#block(breakable: false)[", head] + body + ["]"]
-            else:
-                out += body
-    out.append("#section[Papers]")
-    for title, venue, credit, para, link in PAPERS:
-        out.append(f"#block(above: 0.95em, below: 0.45em)[*“{t(title)}” ({t(venue)}) - {t(credit)}:*]")
+            else:  # keep each project on one page
+                out += ["#block(breakable: false, above: 1.1em)["] + body + ["]"]
+    for i, (title, venue, credit, para, link) in enumerate(PAPERS):
         tail = f' #link("{link}")[{t(link)}].' if link else ""
-        out.append(f"#block(above: 0.4em)[{t(para)}{tail}]")
-    out.append("#section[Education]")
-    out += [f"- {t(e)}" for e in EDUCATION]
+        paper = [f"#block(above: 1.05em, below: 0.45em)[*“{t(title)}” ({t(venue)}) - {t(credit)}:*]",
+                 f"#block(above: 0.4em)[{t(para)}{tail}]"]
+        # keep each paper whole, and the PAPERS heading with the first one
+        out += ["#block(breakable: false" + (")[" if i == 0 else ", above: 1.6em)[")] \
+            + (["#section[Papers]"] if i == 0 else []) + paper + ["]"]
+    out += ["#block(breakable: false)[", "#section[Education]"] + [f"- {t(e)}" for e in EDUCATION] + ["]"]
     typ = ROOT / "_cv" / "cv.typ"
     typ.write_text("\n".join(out) + "\n")
     (ROOT / "files").mkdir(exist_ok=True)
