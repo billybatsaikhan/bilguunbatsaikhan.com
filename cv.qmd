@@ -12,7 +12,7 @@ page-layout: article
 
 ```{=html}
 <div class="cv">
-<div class="cv-head"><div><div class="cv-name">Billy Batsaikhan (Applied Scientist @Amazon JP)</div><div class="cv-contact"><strong>Email</strong>: <a href="mailto:bilguunbatsaikhan88@gmail.com">bilguunbatsaikhan88@gmail.com</a></div></div><a class="btn btn-outline-primary btn-sm cv-download" href="files/Bilguun_Batsaikhan_CV.pdf" download><i class="bi bi-file-earmark-pdf"></i> Download PDF</a></div>
+<div class="cv-head"><div><div class="cv-name">Billy Batsaikhan (Applied Scientist @Amazon JP)</div><div class="cv-contact"><strong>Email</strong>: <a href="mailto:bilguunbatsaikhan88@gmail.com">bilguunbatsaikhan88@gmail.com</a> &nbsp; <strong>Phone</strong>: <a href="tel:+817085238525">+81 70 8523 8525</a></div></div><a class="btn btn-outline-primary btn-sm cv-download" href="files/Bilguun_Batsaikhan_CV.pdf" download><i class="bi bi-file-earmark-pdf"></i> Download PDF</a></div>
 <h2 class="cv-section">Professional experience</h2>
 <div class="cv-entry"><div><span class="cv-org">Amazon Japan G.K.</span> Tokyo, Japan</div><div class="cv-row"><span class="cv-role">Applied Scientist, Japan Consumer Innovation</span><span class="cv-role">January 2022 – Present</span></div></div>
 <p class="cv-project"><strong>Deal Demand Forecasting (Current):</strong> Owning demand forecasting for deal events (e.g. Prime Day) in JP fashion, where buyers commit inventory months before each event.</p><ul class="cv-dash">

@@ -23,6 +23,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = "Billy Batsaikhan (Applied Scientist @Amazon JP)"
 EMAIL = "bilguunbatsaikhan88@gmail.com"
 SITE = "https://www.bilguunbatsaikhan.com"
+PHONE = "+81 70 8523 8525"
+PHONE_TEL = "+817085238525"
 PDF_NAME = "Bilguun_Batsaikhan_CV.pdf"
 
 # Each project: (name, overview, [bullets]).
@@ -257,7 +259,7 @@ def build_qmd():
         "```{=html}",
         '<div class="cv">',
         f'<div class="cv-head"><div><div class="cv-name">{h(NAME)}</div>'
-        f'<div class="cv-contact"><strong>Email</strong>: <a href="mailto:{EMAIL}">{EMAIL}</a></div></div>'
+        f'<div class="cv-contact"><strong>Email</strong>: <a href="mailto:{EMAIL}">{EMAIL}</a> &nbsp; <strong>Phone</strong>: <a href="tel:{PHONE_TEL}">{PHONE}</a></div></div>'
         f'<a class="btn btn-outline-primary btn-sm cv-download" href="files/{PDF_NAME}" download>'
         f'<i class="bi bi-file-earmark-pdf"></i> Download PDF</a></div>',
         '<h2 class="cv-section">Professional experience</h2>',
@@ -309,7 +311,7 @@ def build_typst():
     out = [
         PREAMBLE,
         f'#text(size: 14pt, weight: "bold")[{t(NAME)}] \\',
-        f'*Email*: #link("mailto:{EMAIL}")[{t(EMAIL)}] *Writing*: #link("{SITE}")[{t(SITE)}]',
+        f'*Email*: #link("mailto:{EMAIL}")[{t(EMAIL)}] *Phone*: #link("tel:{PHONE_TEL}")[{t(PHONE)}] *Writing*: #link("{SITE}")[{t(SITE)}]',
         "#section[Professional experience]",
     ]
     for i, job in enumerate(EXPERIENCE):
