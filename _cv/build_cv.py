@@ -211,8 +211,7 @@ PAPERS = [
      "parallel computing, with novel optimization for multi-treatment scenarios. Built and executed comprehensive "
      "benchmarking across 76 diverse datasets (sellers, vendors, consumers), successfully reducing processing time "
      "to under one minute for mid-sized datasets. Results demonstrated significant performance gains in both single "
-     "and multiple-treatment scenarios. Presented a tutorial on distributed and GPU-accelerated Double ML at AMLC "
-     "2025 with NVIDIA RAPIDS.", None),
+     "and multiple-treatment scenarios.", None),
     ("Contextual Targeting for Defaulting: Defaulting Scheduled Delivery for Japan Marketplace",
      "Amazon internal conference, 2025", "Author",
      "Collaborated with our counterpart scientist in the US to build the first ML-driven Checkout defaulting "
