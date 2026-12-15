@@ -229,6 +229,16 @@ PAPERS = [
      "https://doi.org/10.11517/pjsai.JSAI2020.0_1K3ES202"),
 ]
 
+# (title, result, bullets)
+COMPETITIONS = [
+    ("ARC Prize 2026, ARC-AGI-3 (Kaggle)", "Silver medal, rank 67 of 4,926 teams (top 1.4%)", [
+        "Adapted a public LLM agent harness that learns 110 unseen, rule-less grid games by playing, with a 4-bit "
+        "Qwen model writing Python each turn to read the board and plan moves, fully offline on 1 GPU in 9 hours.",
+        "Hardened it for Kaggle's offline runtime and quantified run-to-run variance to set how many runs a design "
+        "comparison needs.",
+    ]),
+]
+
 EDUCATION = [
     "Bachelor of Computer Science from American University, Blagoevgrad, Bulgaria",
     "Santa Monica College, California, United States (transferred to American University)",
@@ -278,6 +288,11 @@ def build_qmd():
         out.append(f'<p class="cv-paper-title"><strong>“{h(title)}” ({h(venue)}) - {h(credit)}:</strong></p>')
         tail = f' <a href="{link}">{h(link)}</a>.' if link else ""
         out.append(f'<p class="cv-paper-note">{h(para)}{tail}</p>')
+    out.append('<h2 class="cv-section">Competitions</h2>')
+    for name, result, bullets in COMPETITIONS:
+        out.append(f'<p class="cv-project"><strong>{h(name)}:</strong> {h(result)}</p><ul class="cv-dash">')
+        out += [f"<li>{h(b)}</li>" for b in bullets]
+        out.append("</ul>")
     out.append('<h2 class="cv-section">Education</h2><ul class="cv-dash">')
     out += [f"<li>{h(e)}</li>" for e in EDUCATION]
     out += ["</ul>", "</div>", "```", ""]
@@ -331,6 +346,9 @@ def build_typst():
         # keep each paper whole, and the PAPERS heading with the first one
         out += ["#block(breakable: false" + (")[" if i == 0 else ", above: 1.6em)[")] \
             + (["#section[Papers]"] if i == 0 else []) + paper + ["]"]
+    for i, (name, result, bullets) in enumerate(COMPETITIONS):
+        out += ["#block(breakable: false)["] + (["#section[Competitions]"] if i == 0 else []) \
+            + [f"#project[{t(name)}][{t(result)}]"] + [f"- {t(b)}" for b in bullets] + ["]"]
     out += ["#block(breakable: false)[", "#section[Education]"] + [f"- {t(e)}" for e in EDUCATION] + ["]"]
     typ = ROOT / "_cv" / "cv.typ"
     typ.write_text("\n".join(out) + "\n")
