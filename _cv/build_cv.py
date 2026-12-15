@@ -111,7 +111,7 @@ EXPERIENCE = [
                  "Built the selection algorithm end to end, from candidate products to the final selection table, "
                  "with storage and hazmat rules and a ranking by demand velocity and projected profitability. "
                  "Analysed 500K+ offline products and 360K+ SKUs for pack-size optimisation with a GenAI "
-                 "extraction flow co-designed with the team’s principal scientist.",
+                 "extraction flow co-designed with principal scientists.",
                  "To feed the selection, matched offline retail data to Amazon products with JAN codes, pack-size "
                  "checks and a price guardrail (72% accuracy at 44% coverage), and built JP’s first zip-code-level "
                  "demand forecast by redistributing regional forecasts, with an XGBoost quantile model for the 11% "
@@ -132,7 +132,7 @@ EXPERIENCE = [
                  "Impact: Led to -0.15% reduction in total time to checkout, 41% improvement in opt-out rate "
                  "compared to the previous opt-out rate. As a side effect, increased revenue by $28MM and profits by "
                  "$9.2MM. All results were statistically significant. Post-successful launch, defined a 3-year "
-                 "vision for global ML checkout defaulting and handed off the project to a junior scientist; worked "
+                 "vision for global ML checkout defaulting and handed off the project to junior scientists; worked "
                  "with stakeholders to secure the headcount budget.",
              ]),
             ("Regionalization",
@@ -146,8 +146,8 @@ EXPERIENCE = [
                  "The A/B test showed a statistically significant increase in shipped units from closeby FCs (finance "
                  "estimated the reduction in ship distance to reduce ship costs by $4MM/year). Collaborated with EU "
                  "marketplace scientists to help the EU scientists build an EU version of the regionalization model "
-                 "based on JP marketplace learnings. Handed off the regionalization project to a new team member and "
-                 "mentored the new member for over a year, leading the new member to design additional experiments "
+                 "based on JP marketplace learnings. Handed off the regionalization project to new team members and "
+                 "mentored the new team members for over a year, leading the new team members to design additional experiments "
                  "in a different domain.",
                  # added
                  "Defined “fast” delivery for JP as 1-day or better; the 1-day definition became the trigger of fast-delivery "
@@ -195,7 +195,7 @@ PAPERS = [
      "Machine Learning", "AMLC 2026, Decision Science Workshop", "Author",
      "Extended the 2025 probabilistic omitted variable bias work into a paper accepted as a workshop poster. The "
      "method turns the worst-case bias bound for Double ML into one score per program, the share of simulated "
-     "missing covariates that keep the estimate positive, so a scientist reads 6 scores instead of 612 rows. "
+     "missing covariates that keep the estimate positive, so scientists read 6 scores instead of 612 rows. "
      "Authored the Python package, drafted the proof for nonlinear confounding, and ran ~3,000 "
      "simulations plus validations on vendor programs.", None),
     # from the 2025 CV, as written
@@ -218,7 +218,7 @@ PAPERS = [
      "and multiple-treatment scenarios.", None),
     ("Contextual Targeting for Defaulting: Defaulting Scheduled Delivery for Japan Marketplace",
      "Amazon internal conference, 2025", "Author",
-     "Collaborated with a counterpart scientist in the US to build the first ML-driven Checkout defaulting "
+     "Collaborated with counterpart scientists in the US to build the first ML-driven Checkout defaulting "
      "system. Around 15% of JP Prime customers selected a ship option different from the default ship "
      "option. Introduced Contextual Targeting for Defaulting to improve the Checkout experience for Amazon "
      "customers by transforming the current rule-based defaulting logic to an ML-based policy better aligned with "
