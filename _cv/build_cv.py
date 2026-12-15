@@ -48,7 +48,7 @@ EXPERIENCE = [
                  "forecast, and an autonomous research loop on Claude Code that tests one forecasting change per run "
                  "on SageMaker against a sealed holdout under a fixed compute budget.",
                  "Impact: Demand forecasting became the first modelling focus of a high-priority org goal for deal "
-                 "events. Gave buyers my forecasts side by side with the existing forecasts for ~730K products ahead "
+                 "events. Gave buyers the new deal forecasts side by side with the existing forecasts for ~730K products ahead "
                  "of a major sale event.",
              ]),
             ("Causal Deal Recommendations",
@@ -64,7 +64,7 @@ EXPERIENCE = [
                  "programming under budget, slot and margin constraints, capturing ~11% more sales than "
                  "popularity-based selection offline.",
                  "Impact: Shipped the ranker for ~590K products to category managers’ AI assistants through an "
-                 "internal MCP server, and presented it to business teams in Japanese.",
+                 "internal MCP server, and presented the ranker to business teams in Japanese.",
              ]),
             ("GenAI Promotion Insights",
              "Initiated and built an LLM agent (Strands, Claude Sonnet) that turns promotion data into insights for "
@@ -77,11 +77,12 @@ EXPERIENCE = [
                  "assigned vendor; engineering now owns the production jobs.",
              ]),
             ("GenAI & Agentic Workflows",
-             "Made AI coding agents part of my team’s science and served models to AI agents.",
+             "Made AI coding agents part of the team’s science and served models to AI agents.",
              [
                  "Created a shared skills package that works across Claude Code, Kiro and Cline, where colleagues "
-                 "now make most of the contributions; the org featured it in its all-hands. Gave a talk on Claude "
-                 "Code for data science to the core science team and wrote about my workflow on my blog.",
+                 "now make most of the contributions. The org featured the skills package in the org all-hands. Gave a "
+                 "talk on Claude Code for data science to the core science team and wrote about the Claude Code data "
+                 "science workflow on bilguunbatsaikhan.com.",
                  "Served models to AI assistants as MCP tools (deal rankings, vendor metric attribution validated "
                  "against production for 7 vendors), and built an MCP elicitation template that collects user "
                  "feedback inside the chat, proposed as a standard for the org’s MCP servers.",
@@ -96,7 +97,7 @@ EXPERIENCE = [
                  "reviews. Worked on a scalable automated evaluation of impact estimates across marketplaces.",
                  # added
                  "Impact: Found and fixed a bias in how the pipeline built treatment and control groups (a SUTVA "
-                 "violation), which moved multiple programs from no significant effect to a significant one. Built "
+                 "violation), a fix that moved multiple programs from no significant effect to a significant effect. Built "
                  "the new feature store, raising vendor coverage by ~20pp in NA and ~16pp in JP, and onboarded 2 "
                  "Subscribe & Save programs, now live in the US & JP.",
              ]),
@@ -110,12 +111,12 @@ EXPERIENCE = [
                  "Built the selection algorithm end to end, from candidate products to the final selection table, "
                  "with storage and hazmat rules and a ranking by demand velocity and projected profitability. "
                  "Analysed 500K+ offline products and 360K+ SKUs for pack-size optimisation with a GenAI "
-                 "extraction flow co-designed with our principal scientist.",
+                 "extraction flow co-designed with the team’s principal scientist.",
                  "To feed the selection, matched offline retail data to Amazon products with JAN codes, pack-size "
                  "checks and a price guardrail (72% accuracy at 44% coverage), and built JP’s first zip-code-level "
                  "demand forecast by redistributing regional forecasts, with an XGBoost quantile model for the 11% "
                  "of products with no sales history (52% SMAPE).",
-                 "Impact: The service launched in January 2025 on this selection. Caught over-forecasting in the "
+                 "Impact: Ultra-Fast Delivery launched in January 2025 stocking the products the selection algorithm chose. Caught over-forecasting in the "
                  "pilot zip codes and shipped a demand recalibration.",
              ]),
             # ---- from the 2025 CV, as written ----
@@ -141,14 +142,15 @@ EXPERIENCE = [
                  "signal in the Search ranking algorithm. Worked with topology and network experts to design what "
                  "should be considered as close/far in JP. Owned stakeholder management, experiment design, model "
                  "training, and integration to production.",
-                 "Impact: Our ranker is the current production algorithm serving all JP customers. We have observed "
-                 "statistically significant increase in shipped units from closeby FCs (finance estimated the "
-                 "reduction in ship distance to reduce ship costs by $4MM/year). Collaborated with EU marketplace "
-                 "scientists to help them build their version of the model based on JP marketplace learnings. Handed "
-                 "off the project to a new member and mentored them for over a year which led them to come up with "
-                 "additional experiments in a different domain.",
+                 "Impact: The regionalization ranker is the current production algorithm serving all JP customers. "
+                 "The A/B test showed a statistically significant increase in shipped units from closeby FCs (finance "
+                 "estimated the reduction in ship distance to reduce ship costs by $4MM/year). Collaborated with EU "
+                 "marketplace scientists to help the EU scientists build an EU version of the regionalization model "
+                 "based on JP marketplace learnings. Handed off the regionalization project to a new team member and "
+                 "mentored the new member for over a year, leading the new member to design additional experiments "
+                 "in a different domain.",
                  # added
-                 "Defined “fast” delivery for JP as 1-day or better, which became the trigger of fast-delivery "
+                 "Defined “fast” delivery for JP as 1-day or better; the 1-day definition became the trigger of fast-delivery "
                  "widgets on product pages, later expanded to AU, MX and EU5 ($36.7MM rolled-up sales over 28 "
                  "days).",
              ]),
@@ -170,8 +172,8 @@ EXPERIENCE = [
              "Identified breakout talents 3–6 months ahead of traditional scouting using hybrid social media & TV "
              "signal detection.",
              [
-                 "Managed business managers and iteratively built the trend detection algorithm and a simple UI. As "
-                 "a result, we have identified 2x early talents and signed long-term promotional activity contracts.",
+                 "Managed business managers and iteratively built the trend detection algorithm and a simple UI. Trend "
+                 "Search identified 2x more early talents and led to long-term promotional activity contracts.",
              ]),
             ("X-STACK project",
              "X-STACK is a digital advertising solution focused on predicting Customer Lifetime Value (LTV).",
@@ -191,7 +193,7 @@ PAPERS = [
     # added
     ("From Bounds to Probabilities: Distributional Sensitivity Analysis for Omitted Variable Bias in Causal "
      "Machine Learning", "AMLC 2026, Decision Science Workshop", "Author",
-     "Extended our 2025 work on probabilistic omitted variable bias into a paper accepted as a workshop poster. The "
+     "Extended the 2025 probabilistic omitted variable bias work into a paper accepted as a workshop poster. The "
      "method turns the worst-case bias bound for Double ML into one score per program, the share of simulated "
      "missing covariates that keep the estimate positive, so a scientist reads 6 scores instead of 612 rows. "
      "Authored the Python package, drafted the proof for nonlinear confounding, and ran ~3,000 "
@@ -216,9 +218,9 @@ PAPERS = [
      "and multiple-treatment scenarios.", None),
     ("Contextual Targeting for Defaulting: Defaulting Scheduled Delivery for Japan Marketplace",
      "Amazon internal conference, 2025", "Author",
-     "Collaborated with our counterpart scientist in the US to build the first ML-driven Checkout defaulting "
-     "system. Around 15% of JP Prime customers selected a ship option different from the one they are defaulted "
-     "to. We introduced Contextual Targeting for Defaulting to improve the Checkout experience for Amazon "
+     "Collaborated with a counterpart scientist in the US to build the first ML-driven Checkout defaulting "
+     "system. Around 15% of JP Prime customers selected a ship option different from the default ship "
+     "option. Introduced Contextual Targeting for Defaulting to improve the Checkout experience for Amazon "
      "customers by transforming the current rule-based defaulting logic to an ML-based policy better aligned with "
      "customers’ preferences. Experiment results confirmed the significant improvement of ML-based approaches over "
      "the legacy rule-based DO defaulting method.", None),
@@ -236,7 +238,7 @@ COMPETITIONS = [
         "Each turn a 4-bit Qwen model sees an upscaled board image and a text diff, then writes Python in a "
         "persistent sandbox to infer the rules and send move batches (breadth-first search once rules are known); "
         "110 games share 10 SGLang streams under a score-aware scheduler that shifts GPU time from stuck games to "
-        "scoring ones.",
+        "games that still score.",
     ]),
 ]
 
