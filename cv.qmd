@@ -75,8 +75,8 @@ page-layout: article
 <p class="cv-paper-note">Collaborated with Dentsu campaign managers to explore and compare different time series forecasting methodologies to predict rising talents based on Twitter and TV data. Analyzed and summarized the pros and cons of different methods. The paper can be found here: <a href="https://doi.org/10.11517/pjsai.JSAI2020.0_1K3ES202">https://doi.org/10.11517/pjsai.JSAI2020.0_1K3ES202</a>.</p>
 <h2 class="cv-section">Competitions</h2>
 <p class="cv-project"><strong>ARC Prize 2026, ARC-AGI-3 (Kaggle):</strong> Silver medal, rank 67 of 4,926 teams (top 1.4%)</p><ul class="cv-dash">
-<li>Adapted a public LLM agent harness that learns 110 unseen, rule-less grid games by playing, with a 4-bit Qwen model writing Python each turn to read the board and plan moves, fully offline on 1 GPU in 9 hours.</li>
-<li>Hardened it for Kaggle's offline runtime and quantified run-to-run variance to set how many runs a design comparison needs.</li>
+<li>Adapted a public LLM agent that learns 110 unseen, rule-less grid games by playing, offline on 1 GPU in 9 hours.</li>
+<li>Each turn a 4-bit Qwen model sees an upscaled board image and a text diff, then writes Python in a persistent sandbox to infer the rules and send move batches (breadth-first search once rules are known); 110 games share 10 SGLang streams under a score-aware scheduler that shifts GPU time from stuck games to scoring ones.</li>
 </ul>
 <h2 class="cv-section">Education</h2><ul class="cv-dash">
 <li>Bachelor of Computer Science from American University, Blagoevgrad, Bulgaria</li>

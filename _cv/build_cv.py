@@ -232,10 +232,11 @@ PAPERS = [
 # (title, result, bullets)
 COMPETITIONS = [
     ("ARC Prize 2026, ARC-AGI-3 (Kaggle)", "Silver medal, rank 67 of 4,926 teams (top 1.4%)", [
-        "Adapted a public LLM agent harness that learns 110 unseen, rule-less grid games by playing, with a 4-bit "
-        "Qwen model writing Python each turn to read the board and plan moves, fully offline on 1 GPU in 9 hours.",
-        "Hardened it for Kaggle's offline runtime and quantified run-to-run variance to set how many runs a design "
-        "comparison needs.",
+        "Adapted a public LLM agent that learns 110 unseen, rule-less grid games by playing, offline on 1 GPU in 9 hours.",
+        "Each turn a 4-bit Qwen model sees an upscaled board image and a text diff, then writes Python in a "
+        "persistent sandbox to infer the rules and send move batches (breadth-first search once rules are known); "
+        "110 games share 10 SGLang streams under a score-aware scheduler that shifts GPU time from stuck games to "
+        "scoring ones.",
     ]),
 ]
 
